@@ -11,6 +11,7 @@ Small MCP servers over open government data. Use them from any MCP client, or ca
 | `doctor-payments` | What drug and device companies paid a US doctor, or paid each year | CMS Open Payments | [Doctor payments](https://www.hedwigai.com/lookup/doctor-payments) |
 | `nursing-homes` | US nursing homes with ratings, staffing, owner and fines | CMS Care Compare | [Nursing home lookup](https://www.hedwigai.com/lookup/nursing-homes) |
 | `hospital-lookup` | Hospitals in a US state or city, most beds first | CMS Provider of Services | [Hospitals by beds](https://www.hedwigai.com/lookup/hospitals) |
+| `nonprofit-lookup` | US nonprofits by name, EIN or place, with 501(c) status, revenue and assets | IRS Business Master File | [501(c)(3) lookup](https://www.hedwigai.com/lookup/nonprofits) |
 | `vin-decoder` | Up to 20 VINs at once, with the recalls for each model | NHTSA | [VIN decoder](https://www.hedwigai.com/lookup/vin) |
 
 None of them needs an API key.

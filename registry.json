@@ -732,6 +732,206 @@
       }
     },
     {
+      "slug": "nonprofit-lookup",
+      "title": "US nonprofits: 501(c)(3) status, revenue and assets",
+      "summary": "US tax-exempt organizations by name, EIN or place, with 501(c) status, whether gifts are deductible, revenue and assets.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@09c87401627042ac39a5d4547a83e50a4a1ddd87",
+        "command": [
+          "nonprofit-lookup"
+        ]
+      },
+      "tool": "find_nonprofits",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Nonprofit",
+            "description": "Name, such as Feeding Texas",
+            "maxLength": 120
+          },
+          "ein": {
+            "type": "string",
+            "title": "EIN",
+            "description": "Nine digits, such as 74-2762542",
+            "maxLength": 12
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "description": "With a state, such as Austin",
+            "maxLength": 60
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "Two letters, such as TX",
+            "maxLength": 2
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return, 50 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "name",
+          "label": "Nonprofit"
+        },
+        {
+          "key": "ein",
+          "label": "EIN"
+        },
+        {
+          "key": "status",
+          "label": "Tax status"
+        },
+        {
+          "key": "deductible",
+          "label": "Gifts deductible",
+          "format": "yesno"
+        },
+        {
+          "key": "kind",
+          "label": "Kind"
+        },
+        {
+          "key": "cause",
+          "label": "Cause"
+        },
+        {
+          "key": "city",
+          "label": "City"
+        },
+        {
+          "key": "state",
+          "label": "State"
+        },
+        {
+          "key": "revenue",
+          "label": "Revenue",
+          "format": "usd"
+        },
+        {
+          "key": "assets",
+          "label": "Assets",
+          "format": "usd"
+        },
+        {
+          "key": "year_end",
+          "label": "Tax year ended"
+        },
+        {
+          "key": "exempt_since",
+          "label": "Exempt since"
+        }
+      ],
+      "hosts": [
+        "www.irs.gov"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "IRS Business Master File",
+        "url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+        "rights": "Public data, published by the US Internal Revenue Service.",
+        "attribution": "Exempt Organizations Business Master File, Internal Revenue Service. Public data."
+      },
+      "test": {
+        "input": {
+          "ein": "74-2762542",
+          "state": "TX"
+        },
+        "expect": {
+          "ein": "74-2762542",
+          "status": "501(c)(3)"
+        }
+      },
+      "page": {
+        "path": "/lookup/nonprofits",
+        "label": "Nonprofit and 501(c)(3) lookup",
+        "updated": "2026-12-22",
+        "searches": "irs nonprofit search 18,100, 501c3 lookup 12,100, 990 search 9,900 and nonprofit lookup 6,600 US searches a month (2026-12-22)",
+        "seo_title": "501(c)(3) Lookup: Nonprofit Search by Name or EIN | hedwigai",
+        "description": "Look up any US nonprofit by name, EIN or city: 501(c)(3) status, whether gifts are tax-deductible, revenue, assets and the year it became exempt.",
+        "heading": "Look up a nonprofit's 501(c)(3) status by name or EIN",
+        "lede": "Check that a US nonprofit is tax-exempt and see its EIN, whether gifts to it are deductible, its revenue and its assets. Or list the largest nonprofits in a city or state. Free with an account: 3 checks a day.",
+        "button": "Look up nonprofits",
+        "examples": [
+          {
+            "label": "food banks in Texas",
+            "input": {
+              "name": "food bank",
+              "state": "TX"
+            }
+          },
+          {
+            "label": "the largest nonprofits in Austin",
+            "input": {
+              "city": "Austin",
+              "state": "TX"
+            }
+          },
+          {
+            "label": "EIN 74-2762542",
+            "input": {
+              "ein": "74-2762542"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a name, an EIN or a place",
+            "body": "Add the state if you know it: the answer comes back much faster."
+          },
+          {
+            "title": "The IRS list is read",
+            "body": "The IRS's own file of about two million tax-exempt organizations, which it updates every month."
+          },
+          {
+            "title": "Largest first",
+            "body": "Tax status, EIN, cause, revenue, assets and the tax year they are from, for each one."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I check whether a nonprofit is a 501(c)(3)?",
+            "a": "Type its name or EIN above. The tax status column shows 501(c)(3) if the IRS lists it that way, and the next column says whether gifts to it are tax-deductible. For the official answer before a large gift, use the IRS's own Tax Exempt Organization Search at apps.irs.gov/app/eos."
+          },
+          {
+            "q": "How do I find a nonprofit's EIN?",
+            "a": "Type its name and state above. The EIN is the nine-digit number beside the name. Many nonprofits have similar names, so check the city too."
+          },
+          {
+            "q": "Why is a nonprofit missing from the IRS list?",
+            "a": "It may have lost its exemption, which happens after three years in a row without a required filing. Churches and government bodies can be exempt without being listed, and a local branch can be covered by its parent organization. It may also be listed under a different legal name."
+          },
+          {
+            "q": "Where do the revenue and assets come from?",
+            "a": "From the latest Form 990 the IRS has processed, for the tax year shown in the table. Small nonprofits file only a short notice with no figures, so theirs can be zero or empty. Neither means that it raised no money."
+          },
+          {
+            "q": "What is the difference between a public charity and a private foundation?",
+            "a": "Both are 501(c)(3). A public charity gets its money from many people or from government. A private foundation usually gets it from one person, family or company, and mostly gives grants."
+          },
+          {
+            "q": "Are gifts to every nonprofit tax-deductible?",
+            "a": "No. Gifts to 501(c)(3) organizations usually are. Gifts to most others, such as a 501(c)(4) advocacy group or a 501(c)(6) trade association, are not."
+          }
+        ],
+        "next": {
+          "text": "hedwigai can check a whole list of nonprofits and save the result in a workbook, one row each, with the EIN, status and revenue.",
+          "button": "Check a list of nonprofits",
+          "prompt": "Build a workbook of the 50 largest food banks in Texas by revenue: one row each with the name, EIN, city, 501(c) status, revenue and assets."
+        }
+      }
+    },
+    {
       "slug": "npi-lookup",
       "title": "US healthcare providers by NPI, name or place",
       "summary": "US doctors, dentists, clinics and hospitals from the NPI registry, by number, name, or specialty and place.",
