@@ -10,13 +10,18 @@ AGENT = "open-mcp-tools/0.1 (automated client; MCP server that looks up one publ
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
 KEEP = {"llc", "pllc", "pa", "pc", "pllp", "llp", "usa", "us", "md", "dds", "ne", "nw", "se", "sw", "po", "ii", "iii", "iv", "dme"}
+SMALL = {"of", "at", "and", "the", "for", "in", "on"}
 
 
 def titled(text: str | None) -> str | None:
     """Register capitals as a person writes them: 1st St SW, 360 Dental Care PLLC."""
     if not text:
         return None
-    word = lambda m: m[0].upper() if m[0].lower() in KEEP else m[0] if m[0][0].isdigit() else m[0].capitalize()
+    def word(m) -> str:
+        w = m[0]
+        if w in KEEP:
+            return w.upper()
+        return w if w[0].isdigit() or (w in SMALL and m.start()) else w.capitalize()
     return re.sub(r"[a-z0-9']+", word, text.lower())
 
 

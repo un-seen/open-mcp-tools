@@ -25,6 +25,7 @@ def test_only_homes_are_asked_for():
 def test_register_capitals_read_as_a_person_writes_them():
     assert titled("200 1ST ST SW") == "200 1st St SW"
     assert titled("360 DENTAL CARE PLLC") == "360 Dental Care PLLC"
+    assert titled("THE UNIVERSITY OF TEXAS AT AUSTIN") == "The University of Texas at Austin"
     assert titled(None) is None
 
 
