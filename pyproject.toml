@@ -11,6 +11,11 @@ dependencies = ["mcp>=1.12,<2", "httpx>=0.27,<1"]
 uk-sold-prices = "open_mcp_tools.uk_sold_prices:main"
 npi-lookup = "open_mcp_tools.npi_lookup:main"
 federal-contracts = "open_mcp_tools.federal_contracts:main"
+exclusion-check = "open_mcp_tools.exclusion_check:main"
+doctor-payments = "open_mcp_tools.doctor_payments:main"
+nursing-homes = "open_mcp_tools.nursing_homes:main"
+hospital-lookup = "open_mcp_tools.hospital_lookup:main"
+vin-decoder = "open_mcp_tools.vin_decoder:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "jsonschema>=4"]
