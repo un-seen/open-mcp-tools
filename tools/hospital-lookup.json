@@ -162,6 +162,10 @@
     ],
     "faq": [
       {
+        "q": "Which hospitals have the most beds in Texas?",
+        "a": "Baptist Medical Center in San Antonio (1,807 beds), Memorial Hermann Hospital System in Houston (1,515), Houston Methodist Hospital (1,299), the University of Texas Medical Branch in Galveston (1,236) and Memorial Hermann Texas Medical Center in Houston (1,220). These are Medicare's counts, read on 22 December 2026, and a count can cover several campuses."
+      },
+      {
         "q": "Which hospital has the most beds in a state?",
         "a": "Type the state above: the first row is the hospital with the most beds. Read the count with care, because Medicare counts by certification, and one certification can cover several campuses."
       },
