@@ -15,6 +15,7 @@ exclusion-check = "open_mcp_tools.exclusion_check:main"
 doctor-payments = "open_mcp_tools.doctor_payments:main"
 nursing-homes = "open_mcp_tools.nursing_homes:main"
 hospital-lookup = "open_mcp_tools.hospital_lookup:main"
+nonprofit-lookup = "open_mcp_tools.nonprofit_lookup:main"
 vin-decoder = "open_mcp_tools.vin_decoder:main"
 
 [project.optional-dependencies]

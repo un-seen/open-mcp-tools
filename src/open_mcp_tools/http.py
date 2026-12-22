@@ -54,6 +54,30 @@ async def fetch(method: str, url: str, *, source: str, text: bool = False, **kw)
     raise SourceError(f"{source} did not answer ({last}). Try again in a minute.")
 
 
+async def matching_lines(url: str, *, source: str, needle: bytes = b""):
+    """A large text file read as it arrives, never held whole: its first line, then each line with the needle in it.
+
+    A download cut short raises, so half a file is never read as "nothing found"."""
+    left, first = b"", True
+    try:
+        async with httpx.AsyncClient(timeout=25, follow_redirects=True) as c, \
+                c.stream("GET", url, headers={"User-Agent": AGENT}) as r:
+            if r.status_code >= 400:
+                raise SourceError(f"{source} refused the request (HTTP {r.status_code}).")
+            async for chunk in r.aiter_bytes(1 << 18):
+                block, cut, left = (left + chunk).rpartition(b"\n")
+                if not cut or not (first or needle in block):
+                    continue
+                for line in block.split(b"\n"):
+                    if first or needle in line:
+                        yield line.decode("utf-8", "replace").rstrip("\r")
+                    first = False
+    except httpx.HTTPError as e:
+        raise SourceError(f"{source} did not answer ({type(e).__name__}). Try again in a minute.") from None
+    if left and (first or needle in left):
+        yield left.decode("utf-8", "replace").rstrip("\r")
+
+
 def state_of(state: str | None) -> str | None:
     if not state or not state.strip():
         return None
