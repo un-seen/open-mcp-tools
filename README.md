@@ -5,6 +5,10 @@ Small MCP servers over open government data. Use them from any MCP client, or ca
 | Tool | Answers | Data | On the web |
 |---|---|---|---|
 | `uk-sold-prices` | What homes at a postcode sold for since 1995 | HM Land Registry | [Sold house prices](https://www.hedwigai.com/lookup/uk-sold-prices) |
+| `uk-flood-zone` | Which flood zone a postcode in England is in | Environment Agency | [Flood zone by postcode](https://www.hedwigai.com/lookup/uk-flood-zone) |
+| `uk-planning-check` | Conservation areas, Article 4 directions and listed buildings at a postcode in England | planning.data.gov.uk | [Conservation area check](https://www.hedwigai.com/lookup/uk-planning-check) |
+| `uk-crime` | Recorded crime within a mile of a postcode in England or Wales | data.police.uk | [Crime by postcode](https://www.hedwigai.com/lookup/uk-crime) |
+| `uk-house-price-index` | The average house price in a UK area, month by month | UK House Price Index | [Average house price](https://www.hedwigai.com/lookup/uk-house-price-index) |
 | `npi-lookup` | US healthcare providers by number, name, or specialty and city | NPI registry | [NPI lookup](https://www.hedwigai.com/lookup/npi) |
 | `federal-contracts` | Who won which US federal contracts | USAspending.gov | [Federal contract search](https://www.hedwigai.com/lookup/federal-contracts) |
 | `exclusion-check` | Who is excluded from US federal healthcare programs, by name or NPI | OIG exclusion list (LEIE) | [OIG exclusion check](https://www.hedwigai.com/lookup/oig-exclusions) |

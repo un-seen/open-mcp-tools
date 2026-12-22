@@ -1,0 +1,141 @@
+{
+  "slug": "uk-planning-check",
+  "title": "UK planning check by postcode",
+  "summary": "Conservation areas, Article 4 directions, listed buildings and other planning limits at or near a postcode in England.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@cabddc0ec277489b670bbac4b9f50909c8b8cef4",
+    "command": [
+      "uk-planning-check"
+    ]
+  },
+  "tool": "planning_check",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "postcode"
+    ],
+    "properties": {
+      "postcode": {
+        "type": "string",
+        "title": "Postcode",
+        "maxLength": 10,
+        "description": "A full postcode in England, such as YO1 6HW"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "kind",
+      "label": "Planning limit"
+    },
+    {
+      "key": "name",
+      "label": "Name"
+    },
+    {
+      "key": "where",
+      "label": "Where"
+    },
+    {
+      "key": "note",
+      "label": "Note"
+    },
+    {
+      "key": "reference",
+      "label": "Reference"
+    },
+    {
+      "key": "link",
+      "label": "Record",
+      "format": "link"
+    }
+  ],
+  "hosts": [
+    "api.postcodes.io",
+    "www.planning.data.gov.uk"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "planning.data.gov.uk",
+    "url": "https://www.planning.data.gov.uk/",
+    "rights": "Open Government Licence v3.0.",
+    "attribution": "Planning data © Crown copyright and database right 2026, © Historic England. Licensed under the Open Government Licence v3.0. Postcode centres: contains OS, Royal Mail and National Statistics data © Crown copyright and database right."
+  },
+  "test": {
+    "input": {
+      "postcode": "M20 2WS"
+    },
+    "expect": {
+      "kind": "Conservation area",
+      "reference": "506"
+    }
+  },
+  "page": {
+    "path": "/lookup/uk-planning-check",
+    "label": "Conservation area and Article 4 check",
+    "updated": "2026-12-22",
+    "searches": "article 4 direction 1,600, conservation area map 720, listed building check 590 and is my house in a conservation area 390 UK searches a month (2026-12-22)",
+    "seo_title": "Conservation Area and Article 4 Check by Postcode | hedwigai",
+    "description": "Type a postcode in England and see the conservation areas, Article 4 directions, listed buildings and green belt at or near it, each with its official record.",
+    "heading": "Conservation area and Article 4 check by postcode",
+    "lede": "See the conservation areas, Article 4 directions and listed buildings at a postcode in England, and within 100 metres of it. Free with an account: 3 checks a day.",
+    "button": "Check planning limits",
+    "examples": [
+      {
+        "label": "YO1 6HW",
+        "input": {
+          "postcode": "YO1 6HW"
+        }
+      },
+      {
+        "label": "SW1A 1AA",
+        "input": {
+          "postcode": "SW1A 1AA"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type a postcode",
+        "body": "A full one in England, such as YO1 6HW."
+      },
+      {
+        "title": "The national planning dataset is asked",
+        "body": "The government collects these records from councils and Historic England."
+      },
+      {
+        "title": "Each limit, with its record",
+        "body": "What covers the postcode comes first, then what is within 100 metres."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is my house in a conservation area?",
+        "a": "Type its postcode above. A row marked At the centre means most homes there are inside it. A boundary can run down the middle of a street, so open the record and check the map for your building."
+      },
+      {
+        "q": "What is an Article 4 direction?",
+        "a": "It is a council's decision to remove a right you would otherwise have to build or change use without planning permission. A common one stops a family home becoming a small shared house, called an HMO, without permission."
+      },
+      {
+        "q": "Why does it say to ask the council?",
+        "a": "Councils send these records themselves, and some have not sent theirs. On 22 December 2026 the national dataset held no Article 4 direction for 152 of England's 308 planning authorities. Manchester was one, although its council's own site describes one that covers the city. When a council has sent none, this page says so, because an empty list would look like good news."
+      },
+      {
+        "q": "What can I not do in a conservation area?",
+        "a": "You usually need permission to demolish a building, and you must give the council six weeks' notice before you cut down or prune most trees. Some extensions and cladding that are allowed elsewhere need permission too. The council's own page lists its rules."
+      },
+      {
+        "q": "Does this cover Wales and Scotland?",
+        "a": "No. The dataset covers England. Cadw and Historic Environment Scotland keep the listed building records there."
+      }
+    ],
+    "next": {
+      "text": "Give hedwigai a list of postcodes and it puts the planning limits of each in one workbook, with a link to every record. You can export it to Excel.",
+      "button": "Check several postcodes",
+      "prompt": "Make one workbook of the planning limits at these postcodes, with a row for each limit and its official link: YO1 6HW, "
+    }
+  }
+}

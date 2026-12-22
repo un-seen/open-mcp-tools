@@ -792,6 +792,230 @@
       }
     ]
   },
+  "uk-crime": {
+    "label": "YO1 6HW",
+    "read_on": "2026-12-22",
+    "summary": "The police recorded 2,476 crimes within a mile of YO1 6HW in August 2026 to October 2026. The most common was anti-social behaviour, 27% of them. This is a count, not a rate, so a busy centre shows more than a quiet street.",
+    "rows": [
+      {
+        "crime": "Anti-social behaviour",
+        "last_month": 172,
+        "total": 680,
+        "share": "27%"
+      },
+      {
+        "crime": "Violence and sexual offences",
+        "last_month": 245,
+        "total": 679,
+        "share": "27%"
+      },
+      {
+        "crime": "Shoplifting",
+        "last_month": 101,
+        "total": 374,
+        "share": "15%"
+      },
+      {
+        "crime": "Public order",
+        "last_month": 62,
+        "total": 182,
+        "share": "7%"
+      },
+      {
+        "crime": "Criminal damage and arson",
+        "last_month": 44,
+        "total": 139,
+        "share": "6%"
+      },
+      {
+        "crime": "Other theft",
+        "last_month": 35,
+        "total": 112,
+        "share": "5%"
+      },
+      {
+        "crime": "Bicycle theft",
+        "last_month": 17,
+        "total": 67,
+        "share": "3%"
+      },
+      {
+        "crime": "Vehicle crime",
+        "last_month": 13,
+        "total": 63,
+        "share": "3%"
+      }
+    ]
+  },
+  "uk-flood-zone": {
+    "label": "YO1 9SN",
+    "read_on": "2026-12-22",
+    "summary": "The centre of YO1 9SN is in flood Zone 3, and nothing within 100 metres is in a higher zone. Flood zones count rivers and the sea, without defences. They leave out surface water.",
+    "rows": [
+      {
+        "where": "Centre of the postcode",
+        "zone": "Zone 3",
+        "source": "Rivers and sea",
+        "meaning": "High probability: 1% or more each year from rivers, or 0.5% or more from the sea, before defences are counted"
+      },
+      {
+        "where": "Highest within 100 metres",
+        "zone": "Zone 3",
+        "source": "Rivers and sea",
+        "meaning": "High probability: 1% or more each year from rivers, or 0.5% or more from the sea, before defences are counted"
+      }
+    ]
+  },
+  "uk-house-price-index": {
+    "label": "York",
+    "read_on": "2026-12-22",
+    "summary": "The average house price in York was £302,945 in October 2026, down 0.8% over a year. The latest months are first estimates and are revised as more sales are registered.",
+    "rows": [
+      {
+        "month": "2026-10",
+        "average_gbp": 302945,
+        "year_change": "-0.8%",
+        "detached_gbp": 498800,
+        "semi_gbp": 325756,
+        "terraced_gbp": 281370,
+        "flat_gbp": 174632
+      },
+      {
+        "month": "2026-09",
+        "average_gbp": 309523,
+        "year_change": "0.0%",
+        "detached_gbp": 510219,
+        "semi_gbp": 332013,
+        "terraced_gbp": 287630,
+        "flat_gbp": 178929
+      },
+      {
+        "month": "2026-08",
+        "average_gbp": 312515,
+        "year_change": "+1.0%",
+        "detached_gbp": 515241,
+        "semi_gbp": 335503,
+        "terraced_gbp": 290343,
+        "flat_gbp": 180345
+      },
+      {
+        "month": "2026-07",
+        "average_gbp": 310666,
+        "year_change": "+1.7%",
+        "detached_gbp": 512962,
+        "semi_gbp": 333283,
+        "terraced_gbp": 288483,
+        "flat_gbp": 179337
+      },
+      {
+        "month": "2026-06",
+        "average_gbp": 309011,
+        "year_change": "+4.6%",
+        "detached_gbp": 509660,
+        "semi_gbp": 331426,
+        "terraced_gbp": 286745,
+        "flat_gbp": 179053
+      },
+      {
+        "month": "2026-05",
+        "average_gbp": 308992,
+        "year_change": "+3.4%",
+        "detached_gbp": 509917,
+        "semi_gbp": 331105,
+        "terraced_gbp": 286452,
+        "flat_gbp": 179611
+      },
+      {
+        "month": "2026-04",
+        "average_gbp": 308193,
+        "year_change": "+2.6%",
+        "detached_gbp": 508379,
+        "semi_gbp": 329584,
+        "terraced_gbp": 285565,
+        "flat_gbp": 180293
+      },
+      {
+        "month": "2026-03",
+        "average_gbp": 308734,
+        "year_change": "+1.7%",
+        "detached_gbp": 508916,
+        "semi_gbp": 329506,
+        "terraced_gbp": 286244,
+        "flat_gbp": 181414
+      }
+    ]
+  },
+  "uk-planning-check": {
+    "label": "YO1 6HW",
+    "read_on": "2026-12-22",
+    "summary": "Planning limits that cover the centre of YO1 6HW: 2. Others within 100 metres: 8.",
+    "rows": [
+      {
+        "kind": "Conservation area",
+        "name": "Central Historic Core Conservation Area",
+        "note": null,
+        "where": "At the centre",
+        "reference": "DYO1700",
+        "link": "https://www.planning.data.gov.uk/entity/44014447"
+      },
+      {
+        "kind": "Article 4 direction",
+        "name": "HMO",
+        "note": "Restricts the Change of Use from a C3 Dwellinghouse to a C4 Small House of Multiple Occupation (HMO)",
+        "where": "At the centre",
+        "reference": "A4Da4",
+        "link": "https://www.planning.data.gov.uk/entity/7010009090"
+      },
+      {
+        "kind": "Listed building, Grade II",
+        "name": "3 and 5, Victor Street",
+        "note": null,
+        "where": "Within 100 m",
+        "reference": "1256393",
+        "link": "https://www.planning.data.gov.uk/entity/31712805"
+      },
+      {
+        "kind": "Listed building, Grade II",
+        "name": "Boundary Walls to Friends Burial Ground Walls Bounding the Friends Burial Ground",
+        "note": null,
+        "where": "Within 100 m",
+        "reference": "1257905",
+        "link": "https://www.planning.data.gov.uk/entity/31714313"
+      },
+      {
+        "kind": "Listed building, Grade II",
+        "name": "Building Attached to South West Corner of Lady Anne Middletons Hotel",
+        "note": null,
+        "where": "Within 100 m",
+        "reference": "1256599",
+        "link": "https://www.planning.data.gov.uk/entity/31713011"
+      },
+      {
+        "kind": "Listed building, Grade II",
+        "name": "Gates, Walls and Railings to Former Churchyard of St Mary Bishophill Senior Wall Bounding Former Churchyard of St Mary Bishophill Senior",
+        "note": null,
+        "where": "Within 100 m",
+        "reference": "1259553",
+        "link": "https://www.planning.data.gov.uk/entity/31715943"
+      },
+      {
+        "kind": "Listed building, Grade II*",
+        "name": "Lady Anne Middletons Hotel and Attached Garden Walls",
+        "note": null,
+        "where": "Within 100 m",
+        "reference": "1256639",
+        "link": "https://www.planning.data.gov.uk/entity/31713051"
+      },
+      {
+        "kind": "Listed building, Grade II",
+        "name": "The Golden Ball Public House",
+        "note": null,
+        "where": "Within 100 m",
+        "reference": "1393746",
+        "link": "https://www.planning.data.gov.uk/entity/31849307"
+      }
+    ]
+  },
   "uk-sold-prices": {
     "label": "M20 2WS",
     "read_on": "2026-12-22",

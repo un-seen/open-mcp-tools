@@ -1362,6 +1362,574 @@
       }
     },
     {
+      "slug": "uk-crime",
+      "title": "UK crime by postcode",
+      "summary": "Crimes the police recorded within a mile of a postcode in England or Wales, by kind, for the latest months published.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@cabddc0ec277489b670bbac4b9f50909c8b8cef4",
+        "command": [
+          "uk-crime"
+        ]
+      },
+      "tool": "crime_near",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "postcode"
+        ],
+        "properties": {
+          "postcode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 10,
+            "description": "A full postcode in England or Wales, such as YO1 6HW"
+          },
+          "months": {
+            "type": "integer",
+            "title": "Months",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "1 to 6, 3 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "crime",
+          "label": "Crime"
+        },
+        {
+          "key": "last_month",
+          "label": "Latest month"
+        },
+        {
+          "key": "total",
+          "label": "All months asked"
+        },
+        {
+          "key": "share",
+          "label": "Share"
+        }
+      ],
+      "hosts": [
+        "api.postcodes.io",
+        "data.police.uk"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "data.police.uk",
+        "url": "https://data.police.uk/",
+        "rights": "Open Government Licence v3.0.",
+        "attribution": "Contains public sector information from data.police.uk, licensed under the Open Government Licence v3.0. Postcode centres: contains OS, Royal Mail and National Statistics data © Crown copyright and database right."
+      },
+      "test": {
+        "input": {
+          "postcode": "YO1 6HW",
+          "months": 1
+        },
+        "expect": {
+          "crime": "Burglary"
+        }
+      },
+      "page": {
+        "path": "/lookup/uk-crime",
+        "label": "UK crime by postcode",
+        "updated": "2026-12-22",
+        "searches": "crime map uk 1,600, crime rate by postcode 1,300 and check crime rate by postcode 480 UK searches a month (2026-12-22)",
+        "seo_title": "Crime by Postcode, England and Wales | hedwigai",
+        "description": "Type a postcode in England or Wales and see the crimes police recorded within a mile, by kind, for the latest months on data.police.uk.",
+        "heading": "Crime by postcode",
+        "lede": "See how many crimes the police recorded within a mile of a postcode in England or Wales, and which kinds. Free with an account: 3 checks a day.",
+        "button": "Show recorded crime",
+        "examples": [
+          {
+            "label": "YO1 6HW",
+            "input": {
+              "postcode": "YO1 6HW"
+            }
+          },
+          {
+            "label": "YO1 6HW, 6 months",
+            "input": {
+              "postcode": "YO1 6HW",
+              "months": 6
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a postcode",
+            "body": "A full one, such as YO1 6HW. Choose up to six months."
+          },
+          {
+            "title": "The police site is asked",
+            "body": "Forces send their recorded crime to data.police.uk every month."
+          },
+          {
+            "title": "Counts by kind",
+            "body": "The latest month and the total for each kind of crime, most common first."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I check crime in an area before I move?",
+            "a": "Type the postcode above, then the postcode where you live now, and compare the two. Look at burglary and violence before the total, because shoplifting makes a street near shops look worse than it is to live on."
+          },
+          {
+            "q": "Is this a crime rate?",
+            "a": "No. It is a count within a mile of the postcode. A city centre has more people and more crime in the same circle, so compare it with a similar place."
+          },
+          {
+            "q": "Why is there no answer for Manchester?",
+            "a": "Greater Manchester Police does not send its crimes to data.police.uk at present. The site says so in its change log. This page refuses to answer there, because zero would be wrong."
+          },
+          {
+            "q": "How recent are the figures?",
+            "a": "About two months behind. On 22 December 2026 the latest month was October 2026."
+          },
+          {
+            "q": "Can I see the exact house where a crime happened?",
+            "a": "No. The police move each crime to a nearby point on the map before they publish it, to protect the people involved."
+          }
+        ],
+        "next": {
+          "text": "Give hedwigai a list of postcodes and it puts the recorded crime near each in one workbook, by kind and month. You can export it to Excel.",
+          "button": "Compare several postcodes",
+          "prompt": "Compare recorded crime near these postcodes in one workbook, by kind of crime, over the latest six months: YO1 6HW, "
+        }
+      }
+    },
+    {
+      "slug": "uk-flood-zone",
+      "title": "UK flood zone by postcode",
+      "summary": "The Environment Agency flood zone at a postcode in England, and the highest zone within 100 metres.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@cabddc0ec277489b670bbac4b9f50909c8b8cef4",
+        "command": [
+          "uk-flood-zone"
+        ]
+      },
+      "tool": "flood_zone",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "postcode"
+        ],
+        "properties": {
+          "postcode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 10,
+            "description": "A full postcode in England, such as YO1 9SN"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "where",
+          "label": "Where"
+        },
+        {
+          "key": "zone",
+          "label": "Flood zone"
+        },
+        {
+          "key": "source",
+          "label": "Floods from"
+        },
+        {
+          "key": "meaning",
+          "label": "What the zone means"
+        }
+      ],
+      "hosts": [
+        "api.postcodes.io",
+        "environment.data.gov.uk"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "Environment Agency, Flood Map for Planning",
+        "url": "https://flood-map-for-planning.service.gov.uk/",
+        "rights": "Open Government Licence v3.0.",
+        "attribution": "© Environment Agency copyright and/or database right. Licensed under the Open Government Licence v3.0. Postcode centres: contains OS, Royal Mail and National Statistics data © Crown copyright and database right."
+      },
+      "test": {
+        "input": {
+          "postcode": "YO1 9SN"
+        },
+        "expect": {
+          "zone": "Zone 3"
+        }
+      },
+      "page": {
+        "path": "/lookup/uk-flood-zone",
+        "label": "UK flood zone by postcode",
+        "updated": "2026-12-22",
+        "searches": "flood map for planning 5,400, flood risk check 2,900 and flood zone map 1,600 UK searches a month (2026-12-22)",
+        "seo_title": "Flood Zone Check by Postcode, England | hedwigai",
+        "description": "Type a postcode in England and see its flood zone, 1, 2 or 3, and the highest zone within 100 metres, from the Environment Agency's Flood Map for Planning.",
+        "heading": "Flood zone by postcode",
+        "lede": "See which flood zone a postcode in England is in, and the highest zone within 100 metres, from the Environment Agency. Free with an account: 3 checks a day.",
+        "button": "Check the flood zone",
+        "examples": [
+          {
+            "label": "YO1 9SN",
+            "input": {
+              "postcode": "YO1 9SN"
+            }
+          },
+          {
+            "label": "TW18 3HD",
+            "input": {
+              "postcode": "TW18 3HD"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a postcode",
+            "body": "A full one in England, such as YO1 9SN."
+          },
+          {
+            "title": "The Environment Agency is asked",
+            "body": "Its Flood Map for Planning holds the outline of every Zone 2 and Zone 3 area."
+          },
+          {
+            "title": "Two answers",
+            "body": "The zone at the postcode's centre, and the highest zone within 100 metres of it."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What do flood zones 1, 2 and 3 mean?",
+            "a": "Zone 3 has a 1% or greater chance of flooding from a river each year, or 0.5% or greater from the sea. Zone 2 is below that and above 0.1%. Zone 1 is under 0.1%. All three ignore flood defences."
+          },
+          {
+            "q": "Is my house in a flood zone?",
+            "a": "Type its postcode above. A postcode covers about 15 homes and the answer is for its centre, so if the row for 100 metres shows a higher zone, look up the exact building on the government's Flood Map for Planning."
+          },
+          {
+            "q": "Is a flood zone the same as flood risk?",
+            "a": "No. Zones exist for planning decisions. They leave out surface water and defences, and a home in Zone 1 can still flood after heavy rain. For a home you live in or want to buy, also use the government's service called Check your long term flood risk."
+          },
+          {
+            "q": "Does a flood zone affect planning permission?",
+            "a": "Yes. In England a planning application in Zone 2 or Zone 3 usually needs a flood risk assessment. So does one in Zone 1 on a site of 1 hectare or more."
+          },
+          {
+            "q": "Does this cover Wales and Scotland?",
+            "a": "No. Natural Resources Wales and the Scottish Environment Protection Agency publish their own maps."
+          }
+        ],
+        "next": {
+          "text": "Give hedwigai a list of postcodes and it puts the flood zone of each in one workbook, beside its sold prices and planning limits. You can export it to Excel.",
+          "button": "Check several postcodes",
+          "prompt": "Make one workbook of these postcodes with the flood zone, conservation area, Article 4 direction and latest sold price for each: YO1 9SN, "
+        }
+      }
+    },
+    {
+      "slug": "uk-house-price-index",
+      "title": "UK House Price Index by area",
+      "summary": "The average house price in a UK council area, county, region or country each month, with the yearly change and the average by type.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@cabddc0ec277489b670bbac4b9f50909c8b8cef4",
+        "command": [
+          "uk-house-price-index"
+        ]
+      },
+      "tool": "house_prices",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "area"
+        ],
+        "properties": {
+          "area": {
+            "type": "string",
+            "title": "Area or postcode",
+            "maxLength": 60,
+            "description": "A council area, county, region, country or postcode, such as York"
+          },
+          "months": {
+            "type": "integer",
+            "title": "Months",
+            "minimum": 1,
+            "maximum": 360,
+            "description": "24 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "month",
+          "label": "Month"
+        },
+        {
+          "key": "average_gbp",
+          "label": "Average price",
+          "format": "gbp"
+        },
+        {
+          "key": "year_change",
+          "label": "Change over a year"
+        },
+        {
+          "key": "detached_gbp",
+          "label": "Detached",
+          "format": "gbp"
+        },
+        {
+          "key": "semi_gbp",
+          "label": "Semi-detached",
+          "format": "gbp"
+        },
+        {
+          "key": "terraced_gbp",
+          "label": "Terraced",
+          "format": "gbp"
+        },
+        {
+          "key": "flat_gbp",
+          "label": "Flat",
+          "format": "gbp"
+        }
+      ],
+      "hosts": [
+        "api.postcodes.io",
+        "landregistry.data.gov.uk"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "UK House Price Index, HM Land Registry",
+        "url": "https://www.gov.uk/government/collections/uk-house-price-index-reports",
+        "rights": "Open Government Licence v3.0.",
+        "attribution": "Contains HM Land Registry data © Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0."
+      },
+      "test": {
+        "input": {
+          "area": "York",
+          "months": 360
+        },
+        "expect": {
+          "month": "2020-01"
+        }
+      },
+      "page": {
+        "path": "/lookup/uk-house-price-index",
+        "label": "UK House Price Index by area",
+        "updated": "2026-12-22",
+        "searches": "house price index 8,100, average house price uk 8,100 and uk housing price index 1,900 UK searches a month (2026-12-22)",
+        "seo_title": "Average House Price by Area, UK House Price Index | hedwigai",
+        "description": "Type a UK council area, region or postcode and see its average house price each month, the change over a year, and the average for a flat, terrace, semi or detached.",
+        "heading": "Average house price by area",
+        "lede": "See the average house price in any UK council area, month by month, with the change over a year, from the UK House Price Index. Free with an account: 3 checks a day.",
+        "button": "Show average prices",
+        "examples": [
+          {
+            "label": "York",
+            "input": {
+              "area": "York"
+            }
+          },
+          {
+            "label": "United Kingdom",
+            "input": {
+              "area": "United Kingdom"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type an area",
+            "body": "A council area, county, region or country. A postcode finds its council area."
+          },
+          {
+            "title": "The index is asked",
+            "body": "HM Land Registry publishes the UK House Price Index every month."
+          },
+          {
+            "title": "A row for each month",
+            "body": "The average price, the change over a year, and the average by type of home."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What is the average house price in my area?",
+            "a": "Type the council area or a postcode above. The first row is the latest month published, which is about two months behind."
+          },
+          {
+            "q": "Why do the latest months change later?",
+            "a": "A sale counts once it is registered, which can take months. The first figure for a month is an estimate from the sales registered so far, and the next releases revise it."
+          },
+          {
+            "q": "Is the index the same as sold prices?",
+            "a": "No. The index adjusts for the mix of homes sold, so one expensive sale does not move it much. For what single homes sold for, use the sold prices page."
+          },
+          {
+            "q": "Why does a small area jump up and down?",
+            "a": "It has few sales in a month, so a handful of homes can move the average. Compare the same month a year apart, and look at several months before you draw a conclusion."
+          },
+          {
+            "q": "Does it cover Scotland and Northern Ireland?",
+            "a": "Yes, the averages do. The split by type of home is missing for Northern Ireland, whose figures come out every three months."
+          }
+        ],
+        "next": {
+          "text": "Give hedwigai a list of areas and it puts their average prices side by side in one workbook, with a chart. You can export it to Excel.",
+          "button": "Compare several areas",
+          "prompt": "Compare the average house price in these areas over the last five years in one workbook, by type of home: York, "
+        }
+      }
+    },
+    {
+      "slug": "uk-planning-check",
+      "title": "UK planning check by postcode",
+      "summary": "Conservation areas, Article 4 directions, listed buildings and other planning limits at or near a postcode in England.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@cabddc0ec277489b670bbac4b9f50909c8b8cef4",
+        "command": [
+          "uk-planning-check"
+        ]
+      },
+      "tool": "planning_check",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "postcode"
+        ],
+        "properties": {
+          "postcode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 10,
+            "description": "A full postcode in England, such as YO1 6HW"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "kind",
+          "label": "Planning limit"
+        },
+        {
+          "key": "name",
+          "label": "Name"
+        },
+        {
+          "key": "where",
+          "label": "Where"
+        },
+        {
+          "key": "note",
+          "label": "Note"
+        },
+        {
+          "key": "reference",
+          "label": "Reference"
+        },
+        {
+          "key": "link",
+          "label": "Record",
+          "format": "link"
+        }
+      ],
+      "hosts": [
+        "api.postcodes.io",
+        "www.planning.data.gov.uk"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "planning.data.gov.uk",
+        "url": "https://www.planning.data.gov.uk/",
+        "rights": "Open Government Licence v3.0.",
+        "attribution": "Planning data © Crown copyright and database right 2026, © Historic England. Licensed under the Open Government Licence v3.0. Postcode centres: contains OS, Royal Mail and National Statistics data © Crown copyright and database right."
+      },
+      "test": {
+        "input": {
+          "postcode": "M20 2WS"
+        },
+        "expect": {
+          "kind": "Conservation area",
+          "reference": "506"
+        }
+      },
+      "page": {
+        "path": "/lookup/uk-planning-check",
+        "label": "Conservation area and Article 4 check",
+        "updated": "2026-12-22",
+        "searches": "article 4 direction 1,600, conservation area map 720, listed building check 590 and is my house in a conservation area 390 UK searches a month (2026-12-22)",
+        "seo_title": "Conservation Area and Article 4 Check by Postcode | hedwigai",
+        "description": "Type a postcode in England and see the conservation areas, Article 4 directions, listed buildings and green belt at or near it, each with its official record.",
+        "heading": "Conservation area and Article 4 check by postcode",
+        "lede": "See the conservation areas, Article 4 directions and listed buildings at a postcode in England, and within 100 metres of it. Free with an account: 3 checks a day.",
+        "button": "Check planning limits",
+        "examples": [
+          {
+            "label": "YO1 6HW",
+            "input": {
+              "postcode": "YO1 6HW"
+            }
+          },
+          {
+            "label": "SW1A 1AA",
+            "input": {
+              "postcode": "SW1A 1AA"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a postcode",
+            "body": "A full one in England, such as YO1 6HW."
+          },
+          {
+            "title": "The national planning dataset is asked",
+            "body": "The government collects these records from councils and Historic England."
+          },
+          {
+            "title": "Each limit, with its record",
+            "body": "What covers the postcode comes first, then what is within 100 metres."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Is my house in a conservation area?",
+            "a": "Type its postcode above. A row marked At the centre means most homes there are inside it. A boundary can run down the middle of a street, so open the record and check the map for your building."
+          },
+          {
+            "q": "What is an Article 4 direction?",
+            "a": "It is a council's decision to remove a right you would otherwise have to build or change use without planning permission. A common one stops a family home becoming a small shared house, called an HMO, without permission."
+          },
+          {
+            "q": "Why does it say to ask the council?",
+            "a": "Councils send these records themselves, and some have not sent theirs. On 22 December 2026 the national dataset held no Article 4 direction for 152 of England's 308 planning authorities. Manchester was one, although its council's own site describes one that covers the city. When a council has sent none, this page says so, because an empty list would look like good news."
+          },
+          {
+            "q": "What can I not do in a conservation area?",
+            "a": "You usually need permission to demolish a building, and you must give the council six weeks' notice before you cut down or prune most trees. Some extensions and cladding that are allowed elsewhere need permission too. The council's own page lists its rules."
+          },
+          {
+            "q": "Does this cover Wales and Scotland?",
+            "a": "No. The dataset covers England. Cadw and Historic Environment Scotland keep the listed building records there."
+          }
+        ],
+        "next": {
+          "text": "Give hedwigai a list of postcodes and it puts the planning limits of each in one workbook, with a link to every record. You can export it to Excel.",
+          "button": "Check several postcodes",
+          "prompt": "Make one workbook of the planning limits at these postcodes, with a row for each limit and its official link: YO1 6HW, "
+        }
+      }
+    },
+    {
       "slug": "uk-sold-prices",
       "title": "UK sold house prices",
       "summary": "Every recorded home sale at a postcode in England or Wales since 1995, with price, date, type and tenure.",

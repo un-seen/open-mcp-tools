@@ -1,0 +1,156 @@
+{
+  "slug": "uk-house-price-index",
+  "title": "UK House Price Index by area",
+  "summary": "The average house price in a UK council area, county, region or country each month, with the yearly change and the average by type.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@cabddc0ec277489b670bbac4b9f50909c8b8cef4",
+    "command": [
+      "uk-house-price-index"
+    ]
+  },
+  "tool": "house_prices",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "area"
+    ],
+    "properties": {
+      "area": {
+        "type": "string",
+        "title": "Area or postcode",
+        "maxLength": 60,
+        "description": "A council area, county, region, country or postcode, such as York"
+      },
+      "months": {
+        "type": "integer",
+        "title": "Months",
+        "minimum": 1,
+        "maximum": 360,
+        "description": "24 unless given"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "month",
+      "label": "Month"
+    },
+    {
+      "key": "average_gbp",
+      "label": "Average price",
+      "format": "gbp"
+    },
+    {
+      "key": "year_change",
+      "label": "Change over a year"
+    },
+    {
+      "key": "detached_gbp",
+      "label": "Detached",
+      "format": "gbp"
+    },
+    {
+      "key": "semi_gbp",
+      "label": "Semi-detached",
+      "format": "gbp"
+    },
+    {
+      "key": "terraced_gbp",
+      "label": "Terraced",
+      "format": "gbp"
+    },
+    {
+      "key": "flat_gbp",
+      "label": "Flat",
+      "format": "gbp"
+    }
+  ],
+  "hosts": [
+    "api.postcodes.io",
+    "landregistry.data.gov.uk"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "UK House Price Index, HM Land Registry",
+    "url": "https://www.gov.uk/government/collections/uk-house-price-index-reports",
+    "rights": "Open Government Licence v3.0.",
+    "attribution": "Contains HM Land Registry data © Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0."
+  },
+  "test": {
+    "input": {
+      "area": "York",
+      "months": 360
+    },
+    "expect": {
+      "month": "2020-01"
+    }
+  },
+  "page": {
+    "path": "/lookup/uk-house-price-index",
+    "label": "UK House Price Index by area",
+    "updated": "2026-12-22",
+    "searches": "house price index 8,100, average house price uk 8,100 and uk housing price index 1,900 UK searches a month (2026-12-22)",
+    "seo_title": "Average House Price by Area, UK House Price Index | hedwigai",
+    "description": "Type a UK council area, region or postcode and see its average house price each month, the change over a year, and the average for a flat, terrace, semi or detached.",
+    "heading": "Average house price by area",
+    "lede": "See the average house price in any UK council area, month by month, with the change over a year, from the UK House Price Index. Free with an account: 3 checks a day.",
+    "button": "Show average prices",
+    "examples": [
+      {
+        "label": "York",
+        "input": {
+          "area": "York"
+        }
+      },
+      {
+        "label": "United Kingdom",
+        "input": {
+          "area": "United Kingdom"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type an area",
+        "body": "A council area, county, region or country. A postcode finds its council area."
+      },
+      {
+        "title": "The index is asked",
+        "body": "HM Land Registry publishes the UK House Price Index every month."
+      },
+      {
+        "title": "A row for each month",
+        "body": "The average price, the change over a year, and the average by type of home."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the average house price in my area?",
+        "a": "Type the council area or a postcode above. The first row is the latest month published, which is about two months behind."
+      },
+      {
+        "q": "Why do the latest months change later?",
+        "a": "A sale counts once it is registered, which can take months. The first figure for a month is an estimate from the sales registered so far, and the next releases revise it."
+      },
+      {
+        "q": "Is the index the same as sold prices?",
+        "a": "No. The index adjusts for the mix of homes sold, so one expensive sale does not move it much. For what single homes sold for, use the sold prices page."
+      },
+      {
+        "q": "Why does a small area jump up and down?",
+        "a": "It has few sales in a month, so a handful of homes can move the average. Compare the same month a year apart, and look at several months before you draw a conclusion."
+      },
+      {
+        "q": "Does it cover Scotland and Northern Ireland?",
+        "a": "Yes, the averages do. The split by type of home is missing for Northern Ireland, whose figures come out every three months."
+      }
+    ],
+    "next": {
+      "text": "Give hedwigai a list of areas and it puts their average prices side by side in one workbook, with a chart. You can export it to Excel.",
+      "button": "Compare several areas",
+      "prompt": "Compare the average house price in these areas over the last five years in one workbook, by type of home: York, "
+    }
+  }
+}

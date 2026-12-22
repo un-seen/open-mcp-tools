@@ -1,0 +1,131 @@
+{
+  "slug": "uk-flood-zone",
+  "title": "UK flood zone by postcode",
+  "summary": "The Environment Agency flood zone at a postcode in England, and the highest zone within 100 metres.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@cabddc0ec277489b670bbac4b9f50909c8b8cef4",
+    "command": [
+      "uk-flood-zone"
+    ]
+  },
+  "tool": "flood_zone",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "postcode"
+    ],
+    "properties": {
+      "postcode": {
+        "type": "string",
+        "title": "Postcode",
+        "maxLength": 10,
+        "description": "A full postcode in England, such as YO1 9SN"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "where",
+      "label": "Where"
+    },
+    {
+      "key": "zone",
+      "label": "Flood zone"
+    },
+    {
+      "key": "source",
+      "label": "Floods from"
+    },
+    {
+      "key": "meaning",
+      "label": "What the zone means"
+    }
+  ],
+  "hosts": [
+    "api.postcodes.io",
+    "environment.data.gov.uk"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "Environment Agency, Flood Map for Planning",
+    "url": "https://flood-map-for-planning.service.gov.uk/",
+    "rights": "Open Government Licence v3.0.",
+    "attribution": "© Environment Agency copyright and/or database right. Licensed under the Open Government Licence v3.0. Postcode centres: contains OS, Royal Mail and National Statistics data © Crown copyright and database right."
+  },
+  "test": {
+    "input": {
+      "postcode": "YO1 9SN"
+    },
+    "expect": {
+      "zone": "Zone 3"
+    }
+  },
+  "page": {
+    "path": "/lookup/uk-flood-zone",
+    "label": "UK flood zone by postcode",
+    "updated": "2026-12-22",
+    "searches": "flood map for planning 5,400, flood risk check 2,900 and flood zone map 1,600 UK searches a month (2026-12-22)",
+    "seo_title": "Flood Zone Check by Postcode, England | hedwigai",
+    "description": "Type a postcode in England and see its flood zone, 1, 2 or 3, and the highest zone within 100 metres, from the Environment Agency's Flood Map for Planning.",
+    "heading": "Flood zone by postcode",
+    "lede": "See which flood zone a postcode in England is in, and the highest zone within 100 metres, from the Environment Agency. Free with an account: 3 checks a day.",
+    "button": "Check the flood zone",
+    "examples": [
+      {
+        "label": "YO1 9SN",
+        "input": {
+          "postcode": "YO1 9SN"
+        }
+      },
+      {
+        "label": "TW18 3HD",
+        "input": {
+          "postcode": "TW18 3HD"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type a postcode",
+        "body": "A full one in England, such as YO1 9SN."
+      },
+      {
+        "title": "The Environment Agency is asked",
+        "body": "Its Flood Map for Planning holds the outline of every Zone 2 and Zone 3 area."
+      },
+      {
+        "title": "Two answers",
+        "body": "The zone at the postcode's centre, and the highest zone within 100 metres of it."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What do flood zones 1, 2 and 3 mean?",
+        "a": "Zone 3 has a 1% or greater chance of flooding from a river each year, or 0.5% or greater from the sea. Zone 2 is below that and above 0.1%. Zone 1 is under 0.1%. All three ignore flood defences."
+      },
+      {
+        "q": "Is my house in a flood zone?",
+        "a": "Type its postcode above. A postcode covers about 15 homes and the answer is for its centre, so if the row for 100 metres shows a higher zone, look up the exact building on the government's Flood Map for Planning."
+      },
+      {
+        "q": "Is a flood zone the same as flood risk?",
+        "a": "No. Zones exist for planning decisions. They leave out surface water and defences, and a home in Zone 1 can still flood after heavy rain. For a home you live in or want to buy, also use the government's service called Check your long term flood risk."
+      },
+      {
+        "q": "Does a flood zone affect planning permission?",
+        "a": "Yes. In England a planning application in Zone 2 or Zone 3 usually needs a flood risk assessment. So does one in Zone 1 on a site of 1 hectare or more."
+      },
+      {
+        "q": "Does this cover Wales and Scotland?",
+        "a": "No. Natural Resources Wales and the Scottish Environment Protection Agency publish their own maps."
+      }
+    ],
+    "next": {
+      "text": "Give hedwigai a list of postcodes and it puts the flood zone of each in one workbook, beside its sold prices and planning limits. You can export it to Excel.",
+      "button": "Check several postcodes",
+      "prompt": "Make one workbook of these postcodes with the flood zone, conservation area, Article 4 direction and latest sold price for each: YO1 9SN, "
+    }
+  }
+}

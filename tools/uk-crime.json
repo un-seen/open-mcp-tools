@@ -1,0 +1,140 @@
+{
+  "slug": "uk-crime",
+  "title": "UK crime by postcode",
+  "summary": "Crimes the police recorded within a mile of a postcode in England or Wales, by kind, for the latest months published.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@cabddc0ec277489b670bbac4b9f50909c8b8cef4",
+    "command": [
+      "uk-crime"
+    ]
+  },
+  "tool": "crime_near",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "postcode"
+    ],
+    "properties": {
+      "postcode": {
+        "type": "string",
+        "title": "Postcode",
+        "maxLength": 10,
+        "description": "A full postcode in England or Wales, such as YO1 6HW"
+      },
+      "months": {
+        "type": "integer",
+        "title": "Months",
+        "minimum": 1,
+        "maximum": 6,
+        "description": "1 to 6, 3 unless given"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "crime",
+      "label": "Crime"
+    },
+    {
+      "key": "last_month",
+      "label": "Latest month"
+    },
+    {
+      "key": "total",
+      "label": "All months asked"
+    },
+    {
+      "key": "share",
+      "label": "Share"
+    }
+  ],
+  "hosts": [
+    "api.postcodes.io",
+    "data.police.uk"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "data.police.uk",
+    "url": "https://data.police.uk/",
+    "rights": "Open Government Licence v3.0.",
+    "attribution": "Contains public sector information from data.police.uk, licensed under the Open Government Licence v3.0. Postcode centres: contains OS, Royal Mail and National Statistics data © Crown copyright and database right."
+  },
+  "test": {
+    "input": {
+      "postcode": "YO1 6HW",
+      "months": 1
+    },
+    "expect": {
+      "crime": "Burglary"
+    }
+  },
+  "page": {
+    "path": "/lookup/uk-crime",
+    "label": "UK crime by postcode",
+    "updated": "2026-12-22",
+    "searches": "crime map uk 1,600, crime rate by postcode 1,300 and check crime rate by postcode 480 UK searches a month (2026-12-22)",
+    "seo_title": "Crime by Postcode, England and Wales | hedwigai",
+    "description": "Type a postcode in England or Wales and see the crimes police recorded within a mile, by kind, for the latest months on data.police.uk.",
+    "heading": "Crime by postcode",
+    "lede": "See how many crimes the police recorded within a mile of a postcode in England or Wales, and which kinds. Free with an account: 3 checks a day.",
+    "button": "Show recorded crime",
+    "examples": [
+      {
+        "label": "YO1 6HW",
+        "input": {
+          "postcode": "YO1 6HW"
+        }
+      },
+      {
+        "label": "YO1 6HW, 6 months",
+        "input": {
+          "postcode": "YO1 6HW",
+          "months": 6
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type a postcode",
+        "body": "A full one, such as YO1 6HW. Choose up to six months."
+      },
+      {
+        "title": "The police site is asked",
+        "body": "Forces send their recorded crime to data.police.uk every month."
+      },
+      {
+        "title": "Counts by kind",
+        "body": "The latest month and the total for each kind of crime, most common first."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I check crime in an area before I move?",
+        "a": "Type the postcode above, then the postcode where you live now, and compare the two. Look at burglary and violence before the total, because shoplifting makes a street near shops look worse than it is to live on."
+      },
+      {
+        "q": "Is this a crime rate?",
+        "a": "No. It is a count within a mile of the postcode. A city centre has more people and more crime in the same circle, so compare it with a similar place."
+      },
+      {
+        "q": "Why is there no answer for Manchester?",
+        "a": "Greater Manchester Police does not send its crimes to data.police.uk at present. The site says so in its change log. This page refuses to answer there, because zero would be wrong."
+      },
+      {
+        "q": "How recent are the figures?",
+        "a": "About two months behind. On 22 December 2026 the latest month was October 2026."
+      },
+      {
+        "q": "Can I see the exact house where a crime happened?",
+        "a": "No. The police move each crime to a nearby point on the map before they publish it, to protect the people involved."
+      }
+    ],
+    "next": {
+      "text": "Give hedwigai a list of postcodes and it puts the recorded crime near each in one workbook, by kind and month. You can export it to Excel.",
+      "button": "Compare several postcodes",
+      "prompt": "Compare recorded crime near these postcodes in one workbook, by kind of crime, over the latest six months: YO1 6HW, "
+    }
+  }
+}
