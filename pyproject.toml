@@ -9,6 +9,10 @@ dependencies = ["mcp>=1.12,<2", "httpx>=0.27,<1"]
 
 [project.scripts]
 uk-sold-prices = "open_mcp_tools.uk_sold_prices:main"
+uk-flood-zone = "open_mcp_tools.uk_flood_zone:main"
+uk-planning-check = "open_mcp_tools.uk_planning_check:main"
+uk-crime = "open_mcp_tools.uk_crime:main"
+uk-house-price-index = "open_mcp_tools.uk_house_price_index:main"
 npi-lookup = "open_mcp_tools.npi_lookup:main"
 federal-contracts = "open_mcp_tools.federal_contracts:main"
 exclusion-check = "open_mcp_tools.exclusion_check:main"

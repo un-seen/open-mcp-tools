@@ -42,14 +42,16 @@ def main() -> None:
                 print(f"FAIL {slug}: {e}")
             failed += not ok
         sys.exit(failed)
-    if sys.argv[1:] == ["--examples"]:
-        out = {}
-        for slug, t in tools.items():
+    if sys.argv[1:2] == ["--examples"]:
+        # With names after it, only those are asked again and the rest are kept.
+        some = sys.argv[2:]
+        out = json.loads((ROOT / "examples.json").read_text()) if some else {}
+        for slug, t in ((s, tools[s]) for s in some or tools):
             first = t["page"]["examples"][0]
             got = asyncio.run(ask(t, first["input"]))
             out[slug] = {"label": first["label"], "read_on": datetime.date.today().isoformat(),
                          "summary": got["summary"], "rows": got["rows"][:8]}
-        (ROOT / "examples.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+        (ROOT / "examples.json").write_text(json.dumps(dict(sorted(out.items())), indent=2, ensure_ascii=False) + "\n")
         print(f"wrote examples.json ({len(out)} tools)")
         return
     print(json.dumps(asyncio.run(ask(tools[sys.argv[1]], json.loads(sys.argv[2]))), indent=2, ensure_ascii=False))

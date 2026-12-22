@@ -1,4 +1,5 @@
 """One polite HTTP call, with an error a person can act on, and the small readers every tool shares."""
+import asyncio
 import logging
 import re
 
@@ -10,7 +11,7 @@ AGENT = "open-mcp-tools/0.1 (automated client; MCP server that looks up one publ
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
 KEEP = {"llc", "pllc", "pa", "pc", "pllp", "llp", "usa", "us", "md", "dds", "ne", "nw", "se", "sw", "po", "ii", "iii", "iv", "dme"}
-SMALL = {"of", "at", "and", "the", "for", "in", "on"}
+SMALL = {"of", "at", "and", "the", "for", "in", "on", "to", "from"}
 
 
 def titled(text: str | None) -> str | None:
@@ -39,6 +40,10 @@ async def fetch(method: str, url: str, *, source: str, text: bool = False, **kw)
                 r = await c.request(method, url, headers=headers, **kw)
         except httpx.HTTPError as e:
             last = type(e).__name__
+            continue
+        if r.status_code == 429:
+            last = "it is asked too often"
+            await asyncio.sleep(2)
             continue
         if r.status_code >= 500:
             last = f"HTTP {r.status_code}"
