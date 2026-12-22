@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One tool in the registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "title", "summary", "run", "tool", "input", "columns", "hosts", "licence", "data", "test", "page"],
+  "properties": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "title": {"type": "string"},
+    "summary": {"type": "string", "maxLength": 200, "description": "What it answers, in one sentence."},
+    "run": {
+      "type": "object", "additionalProperties": false, "required": ["runtime", "package", "command"],
+      "properties": {
+        "runtime": {"enum": ["python", "node"]},
+        "package": {"type": "string", "description": "An exact version. Python: name==1.2.3 or git+https://…@<40-character commit>. Node: name@1.2.3.",
+          "pattern": "^([A-Za-z0-9._-]+==[0-9][A-Za-z0-9.]*|git\\+https://github\\.com/[A-Za-z0-9._/-]+@[0-9a-f]{40}|(@[a-z0-9._-]+/)?[a-z0-9._-]+@[0-9][A-Za-z0-9.-]*)$"},
+        "command": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "tool": {"type": "string", "description": "The MCP tool to call on the server."},
+    "input": {"type": "object", "description": "JSON Schema for the tool's arguments."},
+    "columns": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["key", "label"],
+      "properties": {"key": {"type": "string"}, "label": {"type": "string"}, "format": {"enum": ["text", "gbp", "usd", "date", "yesno", "link"]}}}},
+    "hosts": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"}, "description": "The only sites the tool can reach."},
+    "licence": {"type": "string", "description": "The code's licence."},
+    "data": {"type": "object", "additionalProperties": false, "required": ["source", "url", "rights", "attribution"],
+      "properties": {"source": {"type": "string"}, "url": {"type": "string"}, "rights": {"type": "string"}, "attribution": {"type": "string"}}},
+    "test": {"type": "object", "additionalProperties": false, "required": ["input", "expect"], "properties": {
+      "input": {"type": "object"},
+      "expect": {"type": "object", "minProperties": 1, "description": "Fields that at least one row of the answer must have."}}},
+    "page": {"type": "object", "additionalProperties": false, "required": ["path", "label", "seo_title", "description", "heading", "lede", "button", "examples", "steps", "faq", "next"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^/[a-z0-9-]+$"}, "label": {"type": "string"}, "seo_title": {"type": "string", "maxLength": 70},
+        "description": {"type": "string", "maxLength": 170}, "updated": {"type": "string"}, "searches": {"type": "string"}, "heading": {"type": "string"}, "lede": {"type": "string"},
+        "button": {"type": "string"},
+        "examples": {"type": "array", "items": {"type": "object", "required": ["label", "input"]}},
+        "steps": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "object", "required": ["title", "body"]}},
+        "faq": {"type": "array", "minItems": 4, "items": {"type": "object", "required": ["q", "a"]}},
+        "next": {"type": "object", "required": ["text", "button", "prompt"]}
+      }}
+  }
+}
