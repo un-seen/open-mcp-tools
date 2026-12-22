@@ -1,0 +1,183 @@
+{
+  "slug": "doctor-payments",
+  "title": "Drug and device company payments to US doctors",
+  "summary": "What drug and device companies paid a US doctor, or what one company paid each year, from Open Payments.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+    "command": [
+      "doctor-payments"
+    ]
+  },
+  "tool": "find_payments",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Doctor",
+        "description": "First and last name",
+        "maxLength": 120
+      },
+      "npi": {
+        "type": "string",
+        "title": "NPI number",
+        "description": "Ten digits, such as 1003000126",
+        "maxLength": 14
+      },
+      "state": {
+        "type": "string",
+        "title": "State",
+        "description": "Two letters, such as TX",
+        "maxLength": 2
+      },
+      "company": {
+        "type": "string",
+        "title": "Company",
+        "description": "Instead of a doctor, such as Pfizer",
+        "maxLength": 120
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "description": "Rows to return, 50 unless given"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "doctor",
+      "label": "Doctor"
+    },
+    {
+      "key": "npi",
+      "label": "NPI"
+    },
+    {
+      "key": "specialty",
+      "label": "Specialty"
+    },
+    {
+      "key": "city",
+      "label": "City"
+    },
+    {
+      "key": "state",
+      "label": "State"
+    },
+    {
+      "key": "company",
+      "label": "Company"
+    },
+    {
+      "key": "kind",
+      "label": "Kind"
+    },
+    {
+      "key": "year",
+      "label": "Year"
+    },
+    {
+      "key": "payments",
+      "label": "Payments"
+    },
+    {
+      "key": "total",
+      "label": "Total",
+      "format": "usd"
+    }
+  ],
+  "hosts": [
+    "openpaymentsdata.cms.gov"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "Open Payments",
+    "url": "https://openpaymentsdata.cms.gov/",
+    "rights": "Public data, published by the Centers for Medicare & Medicaid Services.",
+    "attribution": "Open Payments, Centers for Medicare & Medicaid Services. Public data."
+  },
+  "test": {
+    "input": {
+      "company": "Stryker"
+    },
+    "expect": {
+      "company": "STRYKER CORPORATION",
+      "year": "2024"
+    }
+  },
+  "page": {
+    "path": "/lookup/doctor-payments",
+    "label": "Doctor payments lookup",
+    "updated": "2026-12-22",
+    "searches": "open payments 8,100, cms open payments 2,900 and doctor payments 1,300 US searches a month (2026-12-22)",
+    "seo_title": "Doctor Payments Lookup: Open Payments by Name or NPI | hedwigai",
+    "description": "See which drug and device companies paid a US doctor, and how much, by name or NPI. Or see what one company paid each year.",
+    "heading": "See what drug and device companies paid a doctor",
+    "lede": "Look up a US doctor by name or NPI and see each company that paid them and the total, or type a company to see what it paid each year. Free with an account: 3 checks a day.",
+    "button": "Look up payments",
+    "examples": [
+      {
+        "label": "Pfizer",
+        "input": {
+          "company": "Pfizer"
+        }
+      },
+      {
+        "label": "Stryker",
+        "input": {
+          "company": "Stryker"
+        }
+      },
+      {
+        "label": "Medtronic",
+        "input": {
+          "company": "Medtronic"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type a doctor or a company",
+        "body": "A first and last name, an NPI, or a company name."
+      },
+      {
+        "title": "Open Payments is asked",
+        "body": "The federal record of payments that drug and device makers must report."
+      },
+      {
+        "title": "Who paid, and how much",
+        "body": "Each company with its number of payments and total. For a company, the total for each year."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I find out how much money a doctor received from drug companies?",
+        "a": "Type the doctor's name and state above. If several doctors share the name, each is listed with a total: copy the right NPI and search again to see every company that paid them. The figures come from Open Payments, which CMS publishes."
+      },
+      {
+        "q": "What is Open Payments?",
+        "a": "A federal program, created by the Physician Payments Sunshine Act, that makes drug and medical device companies report what they pay doctors and teaching hospitals. CMS publishes the reports every year."
+      },
+      {
+        "q": "Does a payment mean the doctor did something wrong?",
+        "a": "No. Payments cover meals, travel, speaking, consulting, royalties and research, and they are legal. The record shows that a payment was reported, not why a treatment was chosen."
+      },
+      {
+        "q": "Which years and which people are covered?",
+        "a": "This page covers payments made from 2019 to 2025. Physicians and teaching hospitals are included, and since 2021 also nurse practitioners, physician assistants and some other advanced practice clinicians."
+      },
+      {
+        "q": "Why is a doctor missing?",
+        "a": "No company reported a payment to them under that name in those years, or the record uses a different first name. Try the NPI, which does not change."
+      }
+    ],
+    "next": {
+      "text": "hedwigai can put these payments in a workbook for a list of doctors, a specialty or a company, with the source on every row.",
+      "button": "Build a payments table",
+      "prompt": "Build a workbook of what Stryker, Medtronic and Zimmer Biomet reported to Open Payments each year since 2019, one row per company and year."
+    }
+  }
+}

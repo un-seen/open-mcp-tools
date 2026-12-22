@@ -7,6 +7,11 @@ Small MCP servers over open government data. Use them from any MCP client, or ca
 | `uk-sold-prices` | What homes at a postcode sold for since 1995 | HM Land Registry | [Sold house prices](https://www.hedwigai.com/lookup/uk-sold-prices) |
 | `npi-lookup` | US healthcare providers by number, name, or specialty and city | NPI registry | [NPI lookup](https://www.hedwigai.com/lookup/npi) |
 | `federal-contracts` | Who won which US federal contracts | USAspending.gov | [Federal contract search](https://www.hedwigai.com/lookup/federal-contracts) |
+| `exclusion-check` | Who is excluded from US federal healthcare programs, by name or NPI | OIG exclusion list (LEIE) | [OIG exclusion check](https://www.hedwigai.com/lookup/oig-exclusions) |
+| `doctor-payments` | What drug and device companies paid a US doctor, or paid each year | CMS Open Payments | [Doctor payments](https://www.hedwigai.com/lookup/doctor-payments) |
+| `nursing-homes` | US nursing homes with ratings, staffing, owner and fines | CMS Care Compare | [Nursing home lookup](https://www.hedwigai.com/lookup/nursing-homes) |
+| `hospital-lookup` | Hospitals in a US state or city, most beds first | CMS Provider of Services | [Hospitals by beds](https://www.hedwigai.com/lookup/hospitals) |
+| `vin-decoder` | Up to 20 VINs at once, with the recalls for each model | NHTSA | [VIN decoder](https://www.hedwigai.com/lookup/vin) |
 
 None of them needs an API key.
 

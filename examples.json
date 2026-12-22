@@ -1,4 +1,162 @@
 {
+  "doctor-payments": {
+    "label": "Pfizer",
+    "read_on": "2026-12-22",
+    "summary": "15 companies with Pfizer in the name reported $624,125,560 in payments to clinicians and teaching hospitals for 2025, and $5,126,122,187 since 2019.",
+    "rows": [
+      {
+        "company": "PFIZER INC.",
+        "kind": "All payments",
+        "year": "2025",
+        "payments": 587693,
+        "total": 623925281.66
+      },
+      {
+        "company": "PFIZER INTERNATIONAL LLC",
+        "kind": "All payments",
+        "year": "2025",
+        "payments": 39,
+        "total": 200278.78
+      },
+      {
+        "company": "PFIZER INC.",
+        "kind": "All payments",
+        "year": "2024",
+        "payments": 606504,
+        "total": 673656926.85
+      },
+      {
+        "company": "PFIZER INTERNATIONAL LLC",
+        "kind": "All payments",
+        "year": "2024",
+        "payments": 69,
+        "total": 197488.44
+      },
+      {
+        "company": "PFIZER CHILE S.A.",
+        "kind": "All payments",
+        "year": "2024",
+        "payments": 5,
+        "total": 16889.92
+      },
+      {
+        "company": "PFIZER S.A.",
+        "kind": "All payments",
+        "year": "2024",
+        "payments": 3,
+        "total": 11940.0
+      },
+      {
+        "company": "PFIZER S.A.S.",
+        "kind": "All payments",
+        "year": "2024",
+        "payments": 1,
+        "total": 2975.0
+      },
+      {
+        "company": "PFIZER INVESTMENT CO., LTD",
+        "kind": "All payments",
+        "year": "2024",
+        "payments": 4,
+        "total": 71.11
+      }
+    ]
+  },
+  "exclusion-check": {
+    "label": "home health in Florida",
+    "read_on": "2026-12-22",
+    "summary": "16 entries on the exclusion list match home health and FL. A name can belong to more than one person: confirm the match on OIG's site before acting on it.",
+    "rows": [
+      {
+        "name": "A-Community Home Health, Inc",
+        "kind": "Business",
+        "field": "Home Health Agency",
+        "npi": null,
+        "city": "Miami",
+        "state": "FL",
+        "excluded_on": "2003-03-20",
+        "reason": "Entity controlled by a sanctioned individual",
+        "waiver": false
+      },
+      {
+        "name": "Charity Home Health Care, Inc",
+        "kind": "Business",
+        "field": "Home Health Agency",
+        "npi": null,
+        "city": "Miami",
+        "state": "FL",
+        "excluded_on": "2001-09-20",
+        "reason": "Entity controlled by a sanctioned individual",
+        "waiver": false
+      },
+      {
+        "name": "Rite Aid Nursing Home Health",
+        "kind": "Business",
+        "field": "Home Health Agency",
+        "npi": null,
+        "city": "Miami",
+        "state": "FL",
+        "excluded_on": "2001-09-20",
+        "reason": "Entity controlled by a sanctioned individual",
+        "waiver": false
+      },
+      {
+        "name": "Jsh Home Health Care, Inc",
+        "kind": "Business",
+        "field": "Home Health Agency",
+        "npi": null,
+        "city": "Miami",
+        "state": "FL",
+        "excluded_on": "2001-08-20",
+        "reason": "Entity controlled by a sanctioned individual",
+        "waiver": false
+      },
+      {
+        "name": "Mutual Home Health Nursing",
+        "kind": "Business",
+        "field": "Home Health Agency",
+        "npi": null,
+        "city": "Miami Lakes",
+        "state": "FL",
+        "excluded_on": "2001-08-20",
+        "reason": "Entity controlled by a sanctioned individual",
+        "waiver": false
+      },
+      {
+        "name": "Perfect Nursing Home Health",
+        "kind": "Business",
+        "field": "Home Health Agency",
+        "npi": null,
+        "city": "Miami",
+        "state": "FL",
+        "excluded_on": "2001-08-20",
+        "reason": "Entity controlled by a sanctioned individual",
+        "waiver": false
+      },
+      {
+        "name": "Jose Marti Home Health, Inc",
+        "kind": "Business",
+        "field": "Home Health Agency",
+        "npi": null,
+        "city": "Miami",
+        "state": "FL",
+        "excluded_on": "1999-11-15",
+        "reason": "Fraud, kickbacks and other prohibited activities",
+        "waiver": false
+      },
+      {
+        "name": "Esp Home Health",
+        "kind": "Business",
+        "field": "Home Health Agency",
+        "npi": null,
+        "city": "Miami",
+        "state": "FL",
+        "excluded_on": "1998-11-19",
+        "reason": "Entity controlled by a sanctioned individual",
+        "waiver": false
+      }
+    ]
+  },
   "federal-contracts": {
     "label": "Palantir",
     "read_on": "2026-12-22",
@@ -91,6 +249,125 @@
         "description": "SOFTWARE AS A SERVICE (SAAS) MODEL OF ARMY VANTAGE ON BEHALF OF PEO EIS, PDM ADP. ARMY VANTAGE IS THE ARMY'S DATA-DRIVEN OPERATIONS AND DECISION-MAKING PLATFORM.",
         "award_id": "W519TC25C0008",
         "url": "https://www.usaspending.gov/award/CONT_AWD_W519TC25C0008_9700_-NONE-_-NONE-"
+      }
+    ]
+  },
+  "hospital-lookup": {
+    "label": "largest hospitals in Texas",
+    "read_on": "2026-12-22",
+    "summary": "603 Medicare-certified hospitals in TX. The largest by beds is Baptist Medical Center in San Antonio, with 1,807 beds across its campuses.",
+    "rows": [
+      {
+        "name": "Baptist Medical Center",
+        "beds": 1807,
+        "city": "San Antonio",
+        "state": "TX",
+        "type": "Acute Care Hospitals",
+        "ownership": "Proprietary",
+        "rating": 3,
+        "emergency": true,
+        "address": "111 Dallas Street",
+        "zip": "78205",
+        "phone": "210-297-8256",
+        "ccn": "450058"
+      },
+      {
+        "name": "Memorial Hermann Hospital System",
+        "beds": 1515,
+        "city": "Houston",
+        "state": "TX",
+        "type": "Acute Care Hospitals",
+        "ownership": "Voluntary non-profit - Private",
+        "rating": 3,
+        "emergency": true,
+        "address": "1635 North Loop West",
+        "zip": "77008",
+        "phone": "713-448-6796",
+        "ccn": "450184"
+      },
+      {
+        "name": "Houston Methodist Hospital",
+        "beds": 1299,
+        "city": "Houston",
+        "state": "TX",
+        "type": "Acute Care Hospitals",
+        "ownership": "Voluntary non-profit - Private",
+        "rating": 5,
+        "emergency": true,
+        "address": "6565 Fannin",
+        "zip": "77030",
+        "phone": "713-790-2221",
+        "ccn": "450358"
+      },
+      {
+        "name": "University Of Texas Medical Branch",
+        "beds": 1236,
+        "city": "Galveston",
+        "state": "TX",
+        "type": "Acute Care Hospitals",
+        "ownership": "Government - State",
+        "rating": 3,
+        "emergency": true,
+        "address": "301 University Boulevard",
+        "zip": "77555",
+        "phone": "409-772-1011",
+        "ccn": "450018"
+      },
+      {
+        "name": "Memorial Hermann Texas Medical Center",
+        "beds": 1220,
+        "city": "Houston",
+        "state": "TX",
+        "type": "Acute Care Hospitals",
+        "ownership": "Voluntary non-profit - Private",
+        "rating": 4,
+        "emergency": true,
+        "address": "6411 Fannin",
+        "zip": "77030",
+        "phone": "713-704-3700",
+        "ccn": "450068"
+      },
+      {
+        "name": "Methodist Hospital",
+        "beds": 1048,
+        "city": "San Antonio",
+        "state": "TX",
+        "type": "Acute Care Hospitals",
+        "ownership": "Proprietary",
+        "rating": 4,
+        "emergency": true,
+        "address": "7700 Floyd Curl Dr",
+        "zip": "78229",
+        "phone": "210-575-4000",
+        "ccn": "450388"
+      },
+      {
+        "name": "Christus Spohn Hospital Corpus Christi",
+        "beds": 1040,
+        "city": "Corpus Christi",
+        "state": "TX",
+        "type": "Acute Care Hospitals",
+        "ownership": "Voluntary non-profit - Private",
+        "rating": 3,
+        "emergency": true,
+        "address": "600 Elizabeth Street",
+        "zip": "78404",
+        "phone": "361-902-4103",
+        "ccn": "450046"
+      },
+      {
+        "name": "University Health System",
+        "beds": 1034,
+        "city": "San Antonio",
+        "state": "TX",
+        "type": "Acute Care Hospitals",
+        "ownership": "Government - Hospital District or Authority",
+        "rating": 3,
+        "emergency": true,
+        "address": "4502 Medical Dr",
+        "zip": "78229",
+        "phone": "210-358-2000",
+        "ccn": "450213"
       }
     ]
   },
@@ -213,6 +490,189 @@
       }
     ]
   },
+  "nursing-homes": {
+    "label": "Austin, TX",
+    "read_on": "2026-12-22",
+    "summary": "25 nursing homes match this search.",
+    "rows": [
+      {
+        "name": "Gracy Woods II Living Center",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78758",
+        "rating": 5,
+        "inspection": 5,
+        "staffing": 2,
+        "quality": 3,
+        "beds": 110,
+        "nurse_hours": 3.43,
+        "turnover": 53.2,
+        "legal_owner": "Coryell County Memorial Hospital Authority",
+        "ownership": "Government - Hospital district",
+        "chain": "Caring Healthcare Group",
+        "fines": 0,
+        "fined": 0.0,
+        "abuse": false,
+        "phone": "512-730-2100",
+        "ccn": "675914",
+        "read_on": "2026-11-01"
+      },
+      {
+        "name": "Longhorn Village",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78732",
+        "rating": 5,
+        "inspection": 4,
+        "staffing": 5,
+        "quality": 5,
+        "beds": 60,
+        "nurse_hours": 5.94,
+        "turnover": 50.0,
+        "legal_owner": "Longhorn Village",
+        "ownership": "For profit - Corporation",
+        "chain": null,
+        "fines": 0,
+        "fined": 0.0,
+        "abuse": false,
+        "phone": "512-382-4664",
+        "ccn": "676266",
+        "read_on": "2026-11-01"
+      },
+      {
+        "name": "Querencia At Barton Creek",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78735",
+        "rating": 5,
+        "inspection": 5,
+        "staffing": 5,
+        "quality": 5,
+        "beds": 42,
+        "nurse_hours": 5.14,
+        "turnover": 45.3,
+        "legal_owner": "Barton Creek Senior Living Center Inc.",
+        "ownership": "Non profit - Corporation",
+        "chain": "Lifespace Communities",
+        "fines": 1,
+        "fined": 13500.0,
+        "abuse": false,
+        "phone": "512-610-9400",
+        "ccn": "676198",
+        "read_on": "2026-11-01"
+      },
+      {
+        "name": "The Arbour At Westminster Manor",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78731",
+        "rating": 5,
+        "inspection": 5,
+        "staffing": 5,
+        "quality": 5,
+        "beds": 90,
+        "nurse_hours": 4.96,
+        "turnover": 31.9,
+        "legal_owner": "Westminster Manor",
+        "ownership": "Non profit - Corporation",
+        "chain": "Life Care Services",
+        "fines": 1,
+        "fined": 18905.0,
+        "abuse": false,
+        "phone": "512-454-4711",
+        "ccn": "676099",
+        "read_on": "2026-11-01"
+      },
+      {
+        "name": "The Center At Parmer",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78717",
+        "rating": 5,
+        "inspection": 4,
+        "staffing": 4,
+        "quality": 5,
+        "beds": 80,
+        "nurse_hours": 4.65,
+        "turnover": 53.8,
+        "legal_owner": "Center At Parmer, LLC",
+        "ownership": "For profit - Individual",
+        "chain": "Veritas Management Group",
+        "fines": 0,
+        "fined": 0.0,
+        "abuse": false,
+        "phone": "737-236-6400",
+        "ccn": "676487",
+        "read_on": "2026-11-01"
+      },
+      {
+        "name": "Oakcrest Nursing And Rehabilitation Center",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78724",
+        "rating": 4,
+        "inspection": 2,
+        "staffing": 5,
+        "quality": 5,
+        "beds": 67,
+        "nurse_hours": 2.68,
+        "turnover": 30.2,
+        "legal_owner": "Oakcrest Operating LLC",
+        "ownership": "For profit - Corporation",
+        "chain": null,
+        "fines": 2,
+        "fined": 31959.0,
+        "abuse": false,
+        "phone": "512-272-5511",
+        "ccn": "676291",
+        "read_on": "2026-11-01"
+      },
+      {
+        "name": "Sage Park Austin",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78759",
+        "rating": 4,
+        "inspection": 4,
+        "staffing": 3,
+        "quality": 3,
+        "beds": 46,
+        "nurse_hours": 4.56,
+        "turnover": null,
+        "legal_owner": "S-H Opco Spicewood Springs LLC",
+        "ownership": "For profit - Limited Liability company",
+        "chain": null,
+        "fines": 1,
+        "fined": 15185.0,
+        "abuse": false,
+        "phone": "512-418-8822",
+        "ccn": "675533",
+        "read_on": "2026-11-01"
+      },
+      {
+        "name": "Barton Valley Rehabilitation And Healthcare Center",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78735",
+        "rating": 3,
+        "inspection": 3,
+        "staffing": 2,
+        "quality": 2,
+        "beds": 126,
+        "nurse_hours": 3.66,
+        "turnover": 37.8,
+        "legal_owner": "Nexion Health At Austin, Inc.",
+        "ownership": "Government - Hospital district",
+        "chain": "Nexion Health",
+        "fines": 0,
+        "fined": 0.0,
+        "abuse": false,
+        "phone": "512-892-1131",
+        "ccn": "675596",
+        "read_on": "2026-11-01"
+      }
+    ]
+  },
   "uk-sold-prices": {
     "label": "M20 2WS",
     "read_on": "2026-12-22",
@@ -289,6 +749,30 @@
         "type": "Flat",
         "tenure": "Leasehold",
         "new_build": false
+      }
+    ]
+  },
+  "vin-decoder": {
+    "label": "a 2003 Honda",
+    "read_on": "2026-12-22",
+    "summary": "1HGCM82633A004352 is a 2003 Honda Accord EX-V6. NHTSA lists 24 recalls for this model and year; not every one covers every vehicle.",
+    "rows": [
+      {
+        "vin": "1HGCM82633A004352",
+        "year": 2003,
+        "make": "Honda",
+        "model": "Accord",
+        "trim": "EX-V6",
+        "body": "Coupe",
+        "engine": "3.0 L 6-cylinder",
+        "fuel": "Gasoline",
+        "transmission": "Automatic",
+        "drive": null,
+        "plant": "Marysville, Ohio, United States",
+        "maker": "American Honda Motor Co., Inc.",
+        "valid": true,
+        "note": null,
+        "recalls": 24
       }
     ]
   }

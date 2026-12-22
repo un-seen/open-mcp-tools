@@ -1,0 +1,224 @@
+{
+  "slug": "nursing-homes",
+  "title": "US nursing homes: ratings, staffing, owner and fines",
+  "summary": "US nursing homes by name, chain, owner or place, with star ratings, staffing hours, owner and fines.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+    "command": [
+      "nursing-homes"
+    ]
+  },
+  "tool": "find_nursing_homes",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Nursing home, chain or owner",
+        "description": "Such as Genesis Healthcare",
+        "maxLength": 120
+      },
+      "city": {
+        "type": "string",
+        "title": "City",
+        "description": "Such as Austin",
+        "maxLength": 60
+      },
+      "state": {
+        "type": "string",
+        "title": "State",
+        "description": "Two letters, such as TX",
+        "maxLength": 2
+      },
+      "zip": {
+        "type": "string",
+        "title": "ZIP code",
+        "description": "Such as 78701",
+        "maxLength": 10
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "description": "Rows to return, 50 unless given"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "name",
+      "label": "Nursing home"
+    },
+    {
+      "key": "city",
+      "label": "City"
+    },
+    {
+      "key": "state",
+      "label": "State"
+    },
+    {
+      "key": "rating",
+      "label": "Overall stars"
+    },
+    {
+      "key": "inspection",
+      "label": "Inspection stars"
+    },
+    {
+      "key": "staffing",
+      "label": "Staffing stars"
+    },
+    {
+      "key": "quality",
+      "label": "Quality stars"
+    },
+    {
+      "key": "nurse_hours",
+      "label": "Nurse hours per resident a day"
+    },
+    {
+      "key": "turnover",
+      "label": "Nurse turnover %"
+    },
+    {
+      "key": "beds",
+      "label": "Beds"
+    },
+    {
+      "key": "legal_owner",
+      "label": "Legal owner"
+    },
+    {
+      "key": "ownership",
+      "label": "Ownership"
+    },
+    {
+      "key": "chain",
+      "label": "Chain"
+    },
+    {
+      "key": "fines",
+      "label": "Fines"
+    },
+    {
+      "key": "fined",
+      "label": "Fined",
+      "format": "usd"
+    },
+    {
+      "key": "abuse",
+      "label": "Abuse citation",
+      "format": "yesno"
+    },
+    {
+      "key": "phone",
+      "label": "Phone"
+    },
+    {
+      "key": "ccn",
+      "label": "CCN"
+    },
+    {
+      "key": "read_on",
+      "label": "Data date",
+      "format": "date"
+    }
+  ],
+  "hosts": [
+    "data.cms.gov"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "CMS Care Compare",
+    "url": "https://data.cms.gov/provider-data/dataset/4pq5-n9py",
+    "rights": "Public data, published by the Centers for Medicare & Medicaid Services.",
+    "attribution": "Provider Information, Centers for Medicare & Medicaid Services (Care Compare). Public data."
+  },
+  "test": {
+    "input": {
+      "city": "Austin",
+      "state": "TX"
+    },
+    "expect": {
+      "city": "Austin",
+      "state": "TX"
+    }
+  },
+  "page": {
+    "path": "/lookup/nursing-homes",
+    "label": "Nursing home lookup",
+    "updated": "2026-12-22",
+    "searches": "nursing home compare 9,900 and medicare nursing home compare 2,900 US searches a month (2026-12-22)",
+    "seo_title": "Nursing Home Compare: Ratings, Staffing, Owner, Fines | hedwigai",
+    "description": "Compare US nursing homes in a city or chain: star ratings, nurse hours per resident, staff turnover, legal owner, chain and fines, in one table.",
+    "heading": "Compare nursing homes by rating, staffing, owner and fines",
+    "lede": "List every nursing home in a city, a ZIP code or a chain, side by side: star ratings, nurse hours per resident, staff turnover, who owns it and what it was fined. Free with an account: 3 checks a day.",
+    "button": "Compare nursing homes",
+    "examples": [
+      {
+        "label": "Austin, TX",
+        "input": {
+          "city": "Austin",
+          "state": "TX"
+        }
+      },
+      {
+        "label": "Genesis Healthcare in New Hampshire",
+        "input": {
+          "name": "Genesis Healthcare",
+          "state": "NH"
+        }
+      },
+      {
+        "label": "ZIP code 33139",
+        "input": {
+          "zip": "33139"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type a place, a home or a chain",
+        "body": "A city and state, a ZIP code, or the name of a home, chain or owner."
+      },
+      {
+        "title": "Medicare's own file is asked",
+        "body": "The data behind Care Compare, from the Centers for Medicare & Medicaid Services."
+      },
+      {
+        "title": "Compare them in one table",
+        "body": "Best rated first, with staffing, turnover, owner, chain and fines on every row."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I find out who owns a nursing home?",
+        "a": "Type its name above. The table shows the legal business on its Medicare record, the kind of ownership, and the chain it belongs to if it has one. The legal owner is often a company set up for that one home, so the chain is the better guide to who runs it."
+      },
+      {
+        "q": "How do I see a nursing home's staffing hours?",
+        "a": "The table shows reported nurse hours per resident per day, and the share of nursing staff who left in a year. The hours come from payroll records that homes must send to Medicare."
+      },
+      {
+        "q": "What do the star ratings mean?",
+        "a": "Medicare rates each home from one to five stars overall, using three parts: health inspections, staffing and quality measures. Compare the parts as well as the total: a home can have five stars overall and two for staffing."
+      },
+      {
+        "q": "What does a fine or an abuse citation show?",
+        "a": "Fines are federal penalties after an inspection found a problem. The abuse column says whether Medicare marks the home for a recent citation about abuse, neglect or exploitation. Read the inspection report on Medicare's Care Compare site for what happened."
+      },
+      {
+        "q": "Which nursing homes are missing?",
+        "a": "Homes that take neither Medicare nor Medicaid, and assisted living, which states regulate instead."
+      }
+    ],
+    "next": {
+      "text": "hedwigai can keep the homes you are comparing in a workbook, with your own notes beside the ratings.",
+      "button": "Save a comparison",
+      "prompt": "Build a workbook of nursing homes in Austin, TX: one row each with overall stars, staffing stars, nurse hours per resident, owner, chain and fines."
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "slug": "exclusion-check",
+  "title": "People and businesses on the OIG exclusion list",
+  "summary": "Whether a person or business is excluded from US federal healthcare programs, by name or NPI.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+    "command": [
+      "exclusion-check"
+    ]
+  },
+  "tool": "check_exclusions",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Name",
+        "description": "A person or business, such as Robert Smith",
+        "maxLength": 120
+      },
+      "npi": {
+        "type": "string",
+        "title": "NPI number",
+        "description": "Ten digits, if you have it",
+        "maxLength": 14
+      },
+      "state": {
+        "type": "string",
+        "title": "State",
+        "description": "Two letters, such as TX",
+        "maxLength": 2
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "description": "Rows to return, 50 unless given"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "name",
+      "label": "Name"
+    },
+    {
+      "key": "kind",
+      "label": "Kind"
+    },
+    {
+      "key": "field",
+      "label": "Field"
+    },
+    {
+      "key": "npi",
+      "label": "NPI"
+    },
+    {
+      "key": "city",
+      "label": "City"
+    },
+    {
+      "key": "state",
+      "label": "State"
+    },
+    {
+      "key": "excluded_on",
+      "label": "Excluded on",
+      "format": "date"
+    },
+    {
+      "key": "reason",
+      "label": "Reason"
+    },
+    {
+      "key": "waiver",
+      "label": "Waiver",
+      "format": "yesno"
+    }
+  ],
+  "hosts": [
+    "oig.hhs.gov"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "OIG exclusion list (LEIE)",
+    "url": "https://exclusions.oig.hhs.gov/",
+    "rights": "Public data, published by the Office of Inspector General, US Department of Health and Human Services.",
+    "attribution": "List of Excluded Individuals/Entities (LEIE), Office of Inspector General, US Department of Health and Human Services."
+  },
+  "test": {
+    "input": {
+      "npi": "1972902351"
+    },
+    "expect": {
+      "npi": "1972902351",
+      "kind": "Business"
+    }
+  },
+  "page": {
+    "path": "/lookup/oig-exclusions",
+    "label": "OIG exclusion check",
+    "updated": "2026-12-22",
+    "searches": "oig exclusion list 8,100, oig exclusion search 2,900 and leie 1,300 US searches a month (2026-12-22)",
+    "seo_title": "OIG Exclusion List Search: by Name or NPI | hedwigai",
+    "description": "Search the OIG exclusion list (LEIE) by name or NPI: who is excluded from Medicare and Medicaid, since when, and why.",
+    "heading": "Search the OIG exclusion list by name or NPI",
+    "lede": "See whether a person or business is excluded from Medicare, Medicaid and other federal healthcare programs, with the date and the reason. Free with an account: 3 checks a day.",
+    "button": "Check the list",
+    "examples": [
+      {
+        "label": "home health in Florida",
+        "input": {
+          "name": "home health",
+          "state": "FL"
+        }
+      },
+      {
+        "label": "Robert Smith",
+        "input": {
+          "name": "Robert Smith"
+        }
+      },
+      {
+        "label": "NPI 1972902351",
+        "input": {
+          "npi": "1972902351"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type a name or an NPI",
+        "body": "A person's first and last name, a business name, or a ten-digit NPI."
+      },
+      {
+        "title": "OIG's current file is read",
+        "body": "The full list of excluded individuals and entities, more than 84,000 entries."
+      },
+      {
+        "title": "See each entry that matches",
+        "body": "Name, field, place, the date of exclusion and the legal reason in plain words."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I check if someone is on the OIG exclusion list?",
+        "a": "Type their first and last name above, or their NPI if you have it. If a name matches, confirm it on OIG's own site, exclusions.oig.hhs.gov, which can verify a match with a Social Security number. A shared name alone does not mean it is the same person."
+      },
+      {
+        "q": "What is the LEIE?",
+        "a": "The List of Excluded Individuals/Entities: people and businesses that Medicare, Medicaid and all other federal healthcare programs will not pay. The Office of Inspector General of the US Department of Health and Human Services keeps it."
+      },
+      {
+        "q": "How often should an employer check the exclusion list?",
+        "a": "OIG updates the list every month and advises screening staff and contractors each month. An employer that bills a federal program for work by an excluded person can face civil penalties."
+      },
+      {
+        "q": "What does no match mean?",
+        "a": "Nobody under that exact name is on the current list. Check former names and other spellings too. The list has only current exclusions: people who were reinstated are taken off it. Most entries have no NPI, so an NPI search alone is not enough."
+      },
+      {
+        "q": "Is the OIG list the same as SAM.gov?",
+        "a": "No. SAM.gov lists parties barred from federal contracts and grants by any agency. The OIG list covers federal healthcare programs. Healthcare employers often check both."
+      }
+    ],
+    "next": {
+      "text": "hedwigai can check a whole staff or vendor list and save the result in a workbook, one row per person, so the next month's check starts from the same list.",
+      "button": "Check a staff list",
+      "prompt": "Build a workbook that checks my staff list against the OIG exclusion list: one row per person with the name, NPI, match and date checked."
+    }
+  }
+}

@@ -2,6 +2,364 @@
   "version": 1,
   "tools": [
     {
+      "slug": "doctor-payments",
+      "title": "Drug and device company payments to US doctors",
+      "summary": "What drug and device companies paid a US doctor, or what one company paid each year, from Open Payments.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "command": [
+          "doctor-payments"
+        ]
+      },
+      "tool": "find_payments",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Doctor",
+            "description": "First and last name",
+            "maxLength": 120
+          },
+          "npi": {
+            "type": "string",
+            "title": "NPI number",
+            "description": "Ten digits, such as 1003000126",
+            "maxLength": 14
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "Two letters, such as TX",
+            "maxLength": 2
+          },
+          "company": {
+            "type": "string",
+            "title": "Company",
+            "description": "Instead of a doctor, such as Pfizer",
+            "maxLength": 120
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return, 50 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "doctor",
+          "label": "Doctor"
+        },
+        {
+          "key": "npi",
+          "label": "NPI"
+        },
+        {
+          "key": "specialty",
+          "label": "Specialty"
+        },
+        {
+          "key": "city",
+          "label": "City"
+        },
+        {
+          "key": "state",
+          "label": "State"
+        },
+        {
+          "key": "company",
+          "label": "Company"
+        },
+        {
+          "key": "kind",
+          "label": "Kind"
+        },
+        {
+          "key": "year",
+          "label": "Year"
+        },
+        {
+          "key": "payments",
+          "label": "Payments"
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "format": "usd"
+        }
+      ],
+      "hosts": [
+        "openpaymentsdata.cms.gov"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "Open Payments",
+        "url": "https://openpaymentsdata.cms.gov/",
+        "rights": "Public data, published by the Centers for Medicare & Medicaid Services.",
+        "attribution": "Open Payments, Centers for Medicare & Medicaid Services. Public data."
+      },
+      "test": {
+        "input": {
+          "company": "Stryker"
+        },
+        "expect": {
+          "company": "STRYKER CORPORATION",
+          "year": "2024"
+        }
+      },
+      "page": {
+        "path": "/lookup/doctor-payments",
+        "label": "Doctor payments lookup",
+        "updated": "2026-12-22",
+        "searches": "open payments 8,100, cms open payments 2,900 and doctor payments 1,300 US searches a month (2026-12-22)",
+        "seo_title": "Doctor Payments Lookup: Open Payments by Name or NPI | hedwigai",
+        "description": "See which drug and device companies paid a US doctor, and how much, by name or NPI. Or see what one company paid each year.",
+        "heading": "See what drug and device companies paid a doctor",
+        "lede": "Look up a US doctor by name or NPI and see each company that paid them and the total, or type a company to see what it paid each year. Free with an account: 3 checks a day.",
+        "button": "Look up payments",
+        "examples": [
+          {
+            "label": "Pfizer",
+            "input": {
+              "company": "Pfizer"
+            }
+          },
+          {
+            "label": "Stryker",
+            "input": {
+              "company": "Stryker"
+            }
+          },
+          {
+            "label": "Medtronic",
+            "input": {
+              "company": "Medtronic"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a doctor or a company",
+            "body": "A first and last name, an NPI, or a company name."
+          },
+          {
+            "title": "Open Payments is asked",
+            "body": "The federal record of payments that drug and device makers must report."
+          },
+          {
+            "title": "Who paid, and how much",
+            "body": "Each company with its number of payments and total. For a company, the total for each year."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I find out how much money a doctor received from drug companies?",
+            "a": "Type the doctor's name and state above. If several doctors share the name, each is listed with a total: copy the right NPI and search again to see every company that paid them. The figures come from Open Payments, which CMS publishes."
+          },
+          {
+            "q": "What is Open Payments?",
+            "a": "A federal program, created by the Physician Payments Sunshine Act, that makes drug and medical device companies report what they pay doctors and teaching hospitals. CMS publishes the reports every year."
+          },
+          {
+            "q": "Does a payment mean the doctor did something wrong?",
+            "a": "No. Payments cover meals, travel, speaking, consulting, royalties and research, and they are legal. The record shows that a payment was reported, not why a treatment was chosen."
+          },
+          {
+            "q": "Which years and which people are covered?",
+            "a": "This page covers payments made from 2019 to 2025. Physicians and teaching hospitals are included, and since 2021 also nurse practitioners, physician assistants and some other advanced practice clinicians."
+          },
+          {
+            "q": "Why is a doctor missing?",
+            "a": "No company reported a payment to them under that name in those years, or the record uses a different first name. Try the NPI, which does not change."
+          }
+        ],
+        "next": {
+          "text": "hedwigai can put these payments in a workbook for a list of doctors, a specialty or a company, with the source on every row.",
+          "button": "Build a payments table",
+          "prompt": "Build a workbook of what Stryker, Medtronic and Zimmer Biomet reported to Open Payments each year since 2019, one row per company and year."
+        }
+      }
+    },
+    {
+      "slug": "exclusion-check",
+      "title": "People and businesses on the OIG exclusion list",
+      "summary": "Whether a person or business is excluded from US federal healthcare programs, by name or NPI.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "command": [
+          "exclusion-check"
+        ]
+      },
+      "tool": "check_exclusions",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "A person or business, such as Robert Smith",
+            "maxLength": 120
+          },
+          "npi": {
+            "type": "string",
+            "title": "NPI number",
+            "description": "Ten digits, if you have it",
+            "maxLength": 14
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "Two letters, such as TX",
+            "maxLength": 2
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return, 50 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "name",
+          "label": "Name"
+        },
+        {
+          "key": "kind",
+          "label": "Kind"
+        },
+        {
+          "key": "field",
+          "label": "Field"
+        },
+        {
+          "key": "npi",
+          "label": "NPI"
+        },
+        {
+          "key": "city",
+          "label": "City"
+        },
+        {
+          "key": "state",
+          "label": "State"
+        },
+        {
+          "key": "excluded_on",
+          "label": "Excluded on",
+          "format": "date"
+        },
+        {
+          "key": "reason",
+          "label": "Reason"
+        },
+        {
+          "key": "waiver",
+          "label": "Waiver",
+          "format": "yesno"
+        }
+      ],
+      "hosts": [
+        "oig.hhs.gov"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "OIG exclusion list (LEIE)",
+        "url": "https://exclusions.oig.hhs.gov/",
+        "rights": "Public data, published by the Office of Inspector General, US Department of Health and Human Services.",
+        "attribution": "List of Excluded Individuals/Entities (LEIE), Office of Inspector General, US Department of Health and Human Services."
+      },
+      "test": {
+        "input": {
+          "npi": "1972902351"
+        },
+        "expect": {
+          "npi": "1972902351",
+          "kind": "Business"
+        }
+      },
+      "page": {
+        "path": "/lookup/oig-exclusions",
+        "label": "OIG exclusion check",
+        "updated": "2026-12-22",
+        "searches": "oig exclusion list 8,100, oig exclusion search 2,900 and leie 1,300 US searches a month (2026-12-22)",
+        "seo_title": "OIG Exclusion List Search: by Name or NPI | hedwigai",
+        "description": "Search the OIG exclusion list (LEIE) by name or NPI: who is excluded from Medicare and Medicaid, since when, and why.",
+        "heading": "Search the OIG exclusion list by name or NPI",
+        "lede": "See whether a person or business is excluded from Medicare, Medicaid and other federal healthcare programs, with the date and the reason. Free with an account: 3 checks a day.",
+        "button": "Check the list",
+        "examples": [
+          {
+            "label": "home health in Florida",
+            "input": {
+              "name": "home health",
+              "state": "FL"
+            }
+          },
+          {
+            "label": "Robert Smith",
+            "input": {
+              "name": "Robert Smith"
+            }
+          },
+          {
+            "label": "NPI 1972902351",
+            "input": {
+              "npi": "1972902351"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a name or an NPI",
+            "body": "A person's first and last name, a business name, or a ten-digit NPI."
+          },
+          {
+            "title": "OIG's current file is read",
+            "body": "The full list of excluded individuals and entities, more than 84,000 entries."
+          },
+          {
+            "title": "See each entry that matches",
+            "body": "Name, field, place, the date of exclusion and the legal reason in plain words."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I check if someone is on the OIG exclusion list?",
+            "a": "Type their first and last name above, or their NPI if you have it. If a name matches, confirm it on OIG's own site, exclusions.oig.hhs.gov, which can verify a match with a Social Security number. A shared name alone does not mean it is the same person."
+          },
+          {
+            "q": "What is the LEIE?",
+            "a": "The List of Excluded Individuals/Entities: people and businesses that Medicare, Medicaid and all other federal healthcare programs will not pay. The Office of Inspector General of the US Department of Health and Human Services keeps it."
+          },
+          {
+            "q": "How often should an employer check the exclusion list?",
+            "a": "OIG updates the list every month and advises screening staff and contractors each month. An employer that bills a federal program for work by an excluded person can face civil penalties."
+          },
+          {
+            "q": "What does no match mean?",
+            "a": "Nobody under that exact name is on the current list. Check former names and other spellings too. The list has only current exclusions: people who were reinstated are taken off it. Most entries have no NPI, so an NPI search alone is not enough."
+          },
+          {
+            "q": "Is the OIG list the same as SAM.gov?",
+            "a": "No. SAM.gov lists parties barred from federal contracts and grants by any agency. The OIG list covers federal healthcare programs. Healthcare employers often check both."
+          }
+        ],
+        "next": {
+          "text": "hedwigai can check a whole staff or vendor list and save the result in a workbook, one row per person, so the next month's check starts from the same list.",
+          "button": "Check a staff list",
+          "prompt": "Build a workbook that checks my staff list against the OIG exclusion list: one row per person with the name, NPI, match and date checked."
+        }
+      }
+    },
+    {
       "slug": "federal-contracts",
       "title": "US federal contracts by company or keyword",
       "summary": "US federal contracts and who won them, by company or by what was bought, with amount, agency and dates.",
@@ -175,6 +533,197 @@
           "text": "hedwigai keeps a workbook of the companies winning contracts in your field, with what each one sells and when its contracts end. It can then look for people to contact, which uses your credit.",
           "button": "List the winners in my field",
           "prompt": "List the companies that won US federal cybersecurity contracts in the last year in a workbook, one row each with total obligated, agencies, the next contract to end and its link."
+        }
+      }
+    },
+    {
+      "slug": "hospital-lookup",
+      "title": "US hospitals by number of beds",
+      "summary": "Hospitals in a US state or city, most beds first, with owner type, star rating, address and phone.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "command": [
+          "hospital-lookup"
+        ]
+      },
+      "tool": "find_hospitals",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "Two letters, such as TX",
+            "maxLength": 2
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "description": "Such as Houston",
+            "maxLength": 60
+          },
+          "name": {
+            "type": "string",
+            "title": "Hospital name",
+            "description": "Part of the name, such as Methodist",
+            "maxLength": 120
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return, 50 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "name",
+          "label": "Hospital"
+        },
+        {
+          "key": "beds",
+          "label": "Beds"
+        },
+        {
+          "key": "city",
+          "label": "City"
+        },
+        {
+          "key": "state",
+          "label": "State"
+        },
+        {
+          "key": "type",
+          "label": "Type"
+        },
+        {
+          "key": "ownership",
+          "label": "Ownership"
+        },
+        {
+          "key": "rating",
+          "label": "Overall stars"
+        },
+        {
+          "key": "emergency",
+          "label": "Emergency room",
+          "format": "yesno"
+        },
+        {
+          "key": "address",
+          "label": "Address"
+        },
+        {
+          "key": "zip",
+          "label": "ZIP"
+        },
+        {
+          "key": "phone",
+          "label": "Phone"
+        },
+        {
+          "key": "ccn",
+          "label": "CCN"
+        }
+      ],
+      "hosts": [
+        "data.cms.gov"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "CMS Provider of Services file",
+        "url": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-quality-improvement-and-evaluation-system",
+        "rights": "Public data, published by the Centers for Medicare & Medicaid Services.",
+        "attribution": "Provider of Services file and Hospital General Information, Centers for Medicare & Medicaid Services. Public data."
+      },
+      "test": {
+        "input": {
+          "state": "TX",
+          "city": "Houston"
+        },
+        "expect": {
+          "name": "Houston Methodist Hospital",
+          "state": "TX"
+        }
+      },
+      "page": {
+        "path": "/lookup/hospitals",
+        "label": "Hospital lookup by beds",
+        "updated": "2026-12-22",
+        "searches": "hospital compare 1,300 and largest hospitals in texas 590 US searches a month (2026-12-22)",
+        "seo_title": "Largest Hospitals by State: Beds, Owner, Rating | hedwigai",
+        "description": "List the hospitals in any US state or city from most beds to fewest, with owner type, Medicare star rating, address and phone.",
+        "heading": "Find the largest hospitals in any US state by beds",
+        "lede": "Choose a state and see its hospitals from most beds to fewest, with the owner type, Medicare star rating, address and phone. Free with an account: 3 checks a day.",
+        "button": "List hospitals",
+        "examples": [
+          {
+            "label": "largest hospitals in Texas",
+            "input": {
+              "state": "TX"
+            }
+          },
+          {
+            "label": "Chicago, IL",
+            "input": {
+              "state": "IL",
+              "city": "Chicago"
+            }
+          },
+          {
+            "label": "Methodist hospitals in Texas",
+            "input": {
+              "state": "TX",
+              "name": "Methodist"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Choose a state",
+            "body": "Add a city or part of a hospital's name to narrow the list."
+          },
+          {
+            "title": "Two Medicare files are read",
+            "body": "Bed counts from the Provider of Services file, and ratings and owner types from Care Compare."
+          },
+          {
+            "title": "Largest first",
+            "body": "Beds, city, type, owner, star rating, address and phone for each hospital."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Which hospital has the most beds in a state?",
+            "a": "Type the state above: the first row is the hospital with the most beds. Read the count with care, because Medicare counts by certification, and one certification can cover several campuses."
+          },
+          {
+            "q": "Why does a bed count differ from the hospital's website?",
+            "a": "Medicare's file gives the beds reported for the whole certified hospital, which can include other campuses. A website may count one building, or only staffed beds."
+          },
+          {
+            "q": "What is a CCN?",
+            "a": "A CMS Certification Number: the six-character number Medicare gives each certified hospital. The first two digits are the state."
+          },
+          {
+            "q": "Are VA and military hospitals included?",
+            "a": "No. Medicare does not certify federal hospitals, and the records it has for them are out of date, so this page leaves them out."
+          },
+          {
+            "q": "Where do the star ratings come from?",
+            "a": "From Medicare's Care Compare, which rates hospitals from one to five stars on measures such as deaths, safety, readmissions and patient experience. Some hospitals have too few measures to be rated, and their cell is empty."
+          }
+        ],
+        "next": {
+          "text": "hedwigai can turn a state or a specialty into a hospital list in a workbook, then look for the right contacts, which uses your credit.",
+          "button": "Build a hospital list",
+          "prompt": "Build a workbook of the 50 largest hospitals in Texas by beds, one row each with city, beds, owner type, star rating and phone."
         }
       }
     },
@@ -385,6 +934,230 @@
       }
     },
     {
+      "slug": "nursing-homes",
+      "title": "US nursing homes: ratings, staffing, owner and fines",
+      "summary": "US nursing homes by name, chain, owner or place, with star ratings, staffing hours, owner and fines.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "command": [
+          "nursing-homes"
+        ]
+      },
+      "tool": "find_nursing_homes",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Nursing home, chain or owner",
+            "description": "Such as Genesis Healthcare",
+            "maxLength": 120
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "description": "Such as Austin",
+            "maxLength": 60
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "Two letters, such as TX",
+            "maxLength": 2
+          },
+          "zip": {
+            "type": "string",
+            "title": "ZIP code",
+            "description": "Such as 78701",
+            "maxLength": 10
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return, 50 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "name",
+          "label": "Nursing home"
+        },
+        {
+          "key": "city",
+          "label": "City"
+        },
+        {
+          "key": "state",
+          "label": "State"
+        },
+        {
+          "key": "rating",
+          "label": "Overall stars"
+        },
+        {
+          "key": "inspection",
+          "label": "Inspection stars"
+        },
+        {
+          "key": "staffing",
+          "label": "Staffing stars"
+        },
+        {
+          "key": "quality",
+          "label": "Quality stars"
+        },
+        {
+          "key": "nurse_hours",
+          "label": "Nurse hours per resident a day"
+        },
+        {
+          "key": "turnover",
+          "label": "Nurse turnover %"
+        },
+        {
+          "key": "beds",
+          "label": "Beds"
+        },
+        {
+          "key": "legal_owner",
+          "label": "Legal owner"
+        },
+        {
+          "key": "ownership",
+          "label": "Ownership"
+        },
+        {
+          "key": "chain",
+          "label": "Chain"
+        },
+        {
+          "key": "fines",
+          "label": "Fines"
+        },
+        {
+          "key": "fined",
+          "label": "Fined",
+          "format": "usd"
+        },
+        {
+          "key": "abuse",
+          "label": "Abuse citation",
+          "format": "yesno"
+        },
+        {
+          "key": "phone",
+          "label": "Phone"
+        },
+        {
+          "key": "ccn",
+          "label": "CCN"
+        },
+        {
+          "key": "read_on",
+          "label": "Data date",
+          "format": "date"
+        }
+      ],
+      "hosts": [
+        "data.cms.gov"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "CMS Care Compare",
+        "url": "https://data.cms.gov/provider-data/dataset/4pq5-n9py",
+        "rights": "Public data, published by the Centers for Medicare & Medicaid Services.",
+        "attribution": "Provider Information, Centers for Medicare & Medicaid Services (Care Compare). Public data."
+      },
+      "test": {
+        "input": {
+          "city": "Austin",
+          "state": "TX"
+        },
+        "expect": {
+          "city": "Austin",
+          "state": "TX"
+        }
+      },
+      "page": {
+        "path": "/lookup/nursing-homes",
+        "label": "Nursing home lookup",
+        "updated": "2026-12-22",
+        "searches": "nursing home compare 9,900 and medicare nursing home compare 2,900 US searches a month (2026-12-22)",
+        "seo_title": "Nursing Home Compare: Ratings, Staffing, Owner, Fines | hedwigai",
+        "description": "Compare US nursing homes in a city or chain: star ratings, nurse hours per resident, staff turnover, legal owner, chain and fines, in one table.",
+        "heading": "Compare nursing homes by rating, staffing, owner and fines",
+        "lede": "List every nursing home in a city, a ZIP code or a chain, side by side: star ratings, nurse hours per resident, staff turnover, who owns it and what it was fined. Free with an account: 3 checks a day.",
+        "button": "Compare nursing homes",
+        "examples": [
+          {
+            "label": "Austin, TX",
+            "input": {
+              "city": "Austin",
+              "state": "TX"
+            }
+          },
+          {
+            "label": "Genesis Healthcare in New Hampshire",
+            "input": {
+              "name": "Genesis Healthcare",
+              "state": "NH"
+            }
+          },
+          {
+            "label": "ZIP code 33139",
+            "input": {
+              "zip": "33139"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a place, a home or a chain",
+            "body": "A city and state, a ZIP code, or the name of a home, chain or owner."
+          },
+          {
+            "title": "Medicare's own file is asked",
+            "body": "The data behind Care Compare, from the Centers for Medicare & Medicaid Services."
+          },
+          {
+            "title": "Compare them in one table",
+            "body": "Best rated first, with staffing, turnover, owner, chain and fines on every row."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I find out who owns a nursing home?",
+            "a": "Type its name above. The table shows the legal business on its Medicare record, the kind of ownership, and the chain it belongs to if it has one. The legal owner is often a company set up for that one home, so the chain is the better guide to who runs it."
+          },
+          {
+            "q": "How do I see a nursing home's staffing hours?",
+            "a": "The table shows reported nurse hours per resident per day, and the share of nursing staff who left in a year. The hours come from payroll records that homes must send to Medicare."
+          },
+          {
+            "q": "What do the star ratings mean?",
+            "a": "Medicare rates each home from one to five stars overall, using three parts: health inspections, staffing and quality measures. Compare the parts as well as the total: a home can have five stars overall and two for staffing."
+          },
+          {
+            "q": "What does a fine or an abuse citation show?",
+            "a": "Fines are federal penalties after an inspection found a problem. The abuse column says whether Medicare marks the home for a recent citation about abuse, neglect or exploitation. Read the inspection report on Medicare's Care Compare site for what happened."
+          },
+          {
+            "q": "Which nursing homes are missing?",
+            "a": "Homes that take neither Medicare nor Medicaid, and assisted living, which states regulate instead."
+          }
+        ],
+        "next": {
+          "text": "hedwigai can keep the homes you are comparing in a workbook, with your own notes beside the ratings.",
+          "button": "Save a comparison",
+          "prompt": "Build a workbook of nursing homes in Austin, TX: one row each with overall stars, staffing stars, nurse hours per resident, owner, chain and fines."
+        }
+      }
+    },
+    {
       "slug": "uk-sold-prices",
       "title": "UK sold house prices",
       "summary": "Every recorded home sale at a postcode in England or Wales since 1995, with price, date, type and tenure.",
@@ -553,6 +1326,184 @@
           "text": "Give hedwigai a list of postcodes and it puts every sale in one workbook, with the median price by postcode and type of home. You can export it to Excel.",
           "button": "Compare several postcodes",
           "prompt": "Compare sold home prices for these postcodes in one workbook, with a row for each sale and the median by postcode and type: M20 2WS, "
+        }
+      }
+    },
+    {
+      "slug": "vin-decoder",
+      "title": "Vehicles by VIN, with recalls",
+      "summary": "Year, make, model, engine and plant for up to 20 VINs at once, with the recalls listed for each model.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "command": [
+          "vin-decoder"
+        ]
+      },
+      "tool": "decode_vins",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "vins"
+        ],
+        "properties": {
+          "vins": {
+            "type": "string",
+            "title": "VIN",
+            "description": "17 characters, or up to 20 VINs separated by spaces",
+            "maxLength": 420
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "vin",
+          "label": "VIN"
+        },
+        {
+          "key": "year",
+          "label": "Year"
+        },
+        {
+          "key": "make",
+          "label": "Make"
+        },
+        {
+          "key": "model",
+          "label": "Model"
+        },
+        {
+          "key": "trim",
+          "label": "Trim"
+        },
+        {
+          "key": "body",
+          "label": "Body"
+        },
+        {
+          "key": "engine",
+          "label": "Engine"
+        },
+        {
+          "key": "fuel",
+          "label": "Fuel"
+        },
+        {
+          "key": "transmission",
+          "label": "Transmission"
+        },
+        {
+          "key": "drive",
+          "label": "Drive"
+        },
+        {
+          "key": "plant",
+          "label": "Built in"
+        },
+        {
+          "key": "maker",
+          "label": "Manufacturer"
+        },
+        {
+          "key": "recalls",
+          "label": "Recalls for this model"
+        },
+        {
+          "key": "valid",
+          "label": "Valid VIN",
+          "format": "yesno"
+        },
+        {
+          "key": "note",
+          "label": "Problem found"
+        }
+      ],
+      "hosts": [
+        "vpic.nhtsa.dot.gov",
+        "api.nhtsa.gov"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "NHTSA vPIC",
+        "url": "https://vpic.nhtsa.dot.gov/decoder/",
+        "rights": "Public data, published by the US National Highway Traffic Safety Administration.",
+        "attribution": "Vehicle API (vPIC) and recalls, National Highway Traffic Safety Administration. Public data."
+      },
+      "test": {
+        "input": {
+          "vins": "1HGCM82633A004352"
+        },
+        "expect": {
+          "make": "Honda",
+          "model": "Accord",
+          "year": 2003
+        }
+      },
+      "page": {
+        "path": "/lookup/vin",
+        "label": "VIN decoder",
+        "updated": "2026-12-22",
+        "searches": "vin decoder 246,000, vin number lookup 135,000 and recall check by vin 6,600 US searches a month (2026-12-22)",
+        "seo_title": "VIN Decoder: up to 20 VINs at Once, with Recalls | hedwigai",
+        "description": "Decode up to 20 VINs at once: year, make, model, trim, engine and plant from NHTSA, the recalls for each model, and any VIN with a typing error.",
+        "heading": "Decode up to 20 VINs at once",
+        "lede": "Paste one VIN or a list and get the year, make, model, engine and plant for each, the recalls for that model, and a warning on any VIN with a typing error. Free with an account: 3 checks a day.",
+        "button": "Decode",
+        "examples": [
+          {
+            "label": "a 2003 Honda",
+            "input": {
+              "vins": "1HGCM82633A004352"
+            }
+          },
+          {
+            "label": "the same VIN with a typing error",
+            "input": {
+              "vins": "1HGCM82633A00435X"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Paste the VINs",
+            "body": "One, or up to 20 separated by spaces, commas or new lines."
+          },
+          {
+            "title": "NHTSA decodes them",
+            "body": "The US road safety agency's own decoder, from what each manufacturer files."
+          },
+          {
+            "title": "One row per vehicle",
+            "body": "Year, make, model, trim, engine, plant, recalls for the model, and whether the VIN is valid."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I decode a VIN for free?",
+            "a": "Paste the 17 characters above. The answer comes from the decoder of NHTSA, the US road safety agency. You can also use NHTSA's own page, vpic.nhtsa.dot.gov/decoder. This one takes a list and adds the recalls for each model."
+          },
+          {
+            "q": "How do I check whether my car has an open recall?",
+            "a": "The recall count here is for the model and year, so it says what to look into, not what applies to your car. To check one vehicle, type its VIN at nhtsa.gov/recalls, which shows recalls that have not been repaired."
+          },
+          {
+            "q": "What does each part of a VIN mean?",
+            "a": "Characters 1 to 3 name the manufacturer, 4 to 8 describe the vehicle, 9 is a check digit that catches typing errors, 10 is the model year, 11 is the plant and 12 to 17 are the serial number."
+          },
+          {
+            "q": "Why does it say my VIN has an error?",
+            "a": "The ninth character is worked out from the other sixteen, so one wrong character usually shows. Look for a zero typed as the letter O or a one typed as the letter I: a VIN never contains I, O or Q."
+          },
+          {
+            "q": "Does a VIN show the owner or accident history?",
+            "a": "No. A VIN describes how the vehicle was built. Owners are in state records, which are private, and accident history is sold by vehicle history services."
+          }
+        ],
+        "next": {
+          "text": "hedwigai can decode a whole fleet list and save it in a workbook, one row per vehicle, with the recalls for each model.",
+          "button": "Build a fleet table",
+          "prompt": "Build a workbook from my list of VINs: one row per vehicle with year, make, model, engine and the recalls listed for that model."
         }
       }
     }

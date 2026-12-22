@@ -1,0 +1,191 @@
+{
+  "slug": "hospital-lookup",
+  "title": "US hospitals by number of beds",
+  "summary": "Hospitals in a US state or city, most beds first, with owner type, star rating, address and phone.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+    "command": [
+      "hospital-lookup"
+    ]
+  },
+  "tool": "find_hospitals",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "state"
+    ],
+    "properties": {
+      "state": {
+        "type": "string",
+        "title": "State",
+        "description": "Two letters, such as TX",
+        "maxLength": 2
+      },
+      "city": {
+        "type": "string",
+        "title": "City",
+        "description": "Such as Houston",
+        "maxLength": 60
+      },
+      "name": {
+        "type": "string",
+        "title": "Hospital name",
+        "description": "Part of the name, such as Methodist",
+        "maxLength": 120
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "description": "Rows to return, 50 unless given"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "name",
+      "label": "Hospital"
+    },
+    {
+      "key": "beds",
+      "label": "Beds"
+    },
+    {
+      "key": "city",
+      "label": "City"
+    },
+    {
+      "key": "state",
+      "label": "State"
+    },
+    {
+      "key": "type",
+      "label": "Type"
+    },
+    {
+      "key": "ownership",
+      "label": "Ownership"
+    },
+    {
+      "key": "rating",
+      "label": "Overall stars"
+    },
+    {
+      "key": "emergency",
+      "label": "Emergency room",
+      "format": "yesno"
+    },
+    {
+      "key": "address",
+      "label": "Address"
+    },
+    {
+      "key": "zip",
+      "label": "ZIP"
+    },
+    {
+      "key": "phone",
+      "label": "Phone"
+    },
+    {
+      "key": "ccn",
+      "label": "CCN"
+    }
+  ],
+  "hosts": [
+    "data.cms.gov"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "CMS Provider of Services file",
+    "url": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-quality-improvement-and-evaluation-system",
+    "rights": "Public data, published by the Centers for Medicare & Medicaid Services.",
+    "attribution": "Provider of Services file and Hospital General Information, Centers for Medicare & Medicaid Services. Public data."
+  },
+  "test": {
+    "input": {
+      "state": "TX",
+      "city": "Houston"
+    },
+    "expect": {
+      "name": "Houston Methodist Hospital",
+      "state": "TX"
+    }
+  },
+  "page": {
+    "path": "/lookup/hospitals",
+    "label": "Hospital lookup by beds",
+    "updated": "2026-12-22",
+    "searches": "hospital compare 1,300 and largest hospitals in texas 590 US searches a month (2026-12-22)",
+    "seo_title": "Largest Hospitals by State: Beds, Owner, Rating | hedwigai",
+    "description": "List the hospitals in any US state or city from most beds to fewest, with owner type, Medicare star rating, address and phone.",
+    "heading": "Find the largest hospitals in any US state by beds",
+    "lede": "Choose a state and see its hospitals from most beds to fewest, with the owner type, Medicare star rating, address and phone. Free with an account: 3 checks a day.",
+    "button": "List hospitals",
+    "examples": [
+      {
+        "label": "largest hospitals in Texas",
+        "input": {
+          "state": "TX"
+        }
+      },
+      {
+        "label": "Chicago, IL",
+        "input": {
+          "state": "IL",
+          "city": "Chicago"
+        }
+      },
+      {
+        "label": "Methodist hospitals in Texas",
+        "input": {
+          "state": "TX",
+          "name": "Methodist"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Choose a state",
+        "body": "Add a city or part of a hospital's name to narrow the list."
+      },
+      {
+        "title": "Two Medicare files are read",
+        "body": "Bed counts from the Provider of Services file, and ratings and owner types from Care Compare."
+      },
+      {
+        "title": "Largest first",
+        "body": "Beds, city, type, owner, star rating, address and phone for each hospital."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which hospital has the most beds in a state?",
+        "a": "Type the state above: the first row is the hospital with the most beds. Read the count with care, because Medicare counts by certification, and one certification can cover several campuses."
+      },
+      {
+        "q": "Why does a bed count differ from the hospital's website?",
+        "a": "Medicare's file gives the beds reported for the whole certified hospital, which can include other campuses. A website may count one building, or only staffed beds."
+      },
+      {
+        "q": "What is a CCN?",
+        "a": "A CMS Certification Number: the six-character number Medicare gives each certified hospital. The first two digits are the state."
+      },
+      {
+        "q": "Are VA and military hospitals included?",
+        "a": "No. Medicare does not certify federal hospitals, and the records it has for them are out of date, so this page leaves them out."
+      },
+      {
+        "q": "Where do the star ratings come from?",
+        "a": "From Medicare's Care Compare, which rates hospitals from one to five stars on measures such as deaths, safety, readmissions and patient experience. Some hospitals have too few measures to be rated, and their cell is empty."
+      }
+    ],
+    "next": {
+      "text": "hedwigai can turn a state or a specialty into a hospital list in a workbook, then look for the right contacts, which uses your credit.",
+      "button": "Build a hospital list",
+      "prompt": "Build a workbook of the 50 largest hospitals in Texas by beds, one row each with city, beds, owner type, star rating and phone."
+    }
+  }
+}

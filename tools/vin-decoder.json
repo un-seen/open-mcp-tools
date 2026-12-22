@@ -1,0 +1,178 @@
+{
+  "slug": "vin-decoder",
+  "title": "Vehicles by VIN, with recalls",
+  "summary": "Year, make, model, engine and plant for up to 20 VINs at once, with the recalls listed for each model.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+    "command": [
+      "vin-decoder"
+    ]
+  },
+  "tool": "decode_vins",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "vins"
+    ],
+    "properties": {
+      "vins": {
+        "type": "string",
+        "title": "VIN",
+        "description": "17 characters, or up to 20 VINs separated by spaces",
+        "maxLength": 420
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "vin",
+      "label": "VIN"
+    },
+    {
+      "key": "year",
+      "label": "Year"
+    },
+    {
+      "key": "make",
+      "label": "Make"
+    },
+    {
+      "key": "model",
+      "label": "Model"
+    },
+    {
+      "key": "trim",
+      "label": "Trim"
+    },
+    {
+      "key": "body",
+      "label": "Body"
+    },
+    {
+      "key": "engine",
+      "label": "Engine"
+    },
+    {
+      "key": "fuel",
+      "label": "Fuel"
+    },
+    {
+      "key": "transmission",
+      "label": "Transmission"
+    },
+    {
+      "key": "drive",
+      "label": "Drive"
+    },
+    {
+      "key": "plant",
+      "label": "Built in"
+    },
+    {
+      "key": "maker",
+      "label": "Manufacturer"
+    },
+    {
+      "key": "recalls",
+      "label": "Recalls for this model"
+    },
+    {
+      "key": "valid",
+      "label": "Valid VIN",
+      "format": "yesno"
+    },
+    {
+      "key": "note",
+      "label": "Problem found"
+    }
+  ],
+  "hosts": [
+    "vpic.nhtsa.dot.gov",
+    "api.nhtsa.gov"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "NHTSA vPIC",
+    "url": "https://vpic.nhtsa.dot.gov/decoder/",
+    "rights": "Public data, published by the US National Highway Traffic Safety Administration.",
+    "attribution": "Vehicle API (vPIC) and recalls, National Highway Traffic Safety Administration. Public data."
+  },
+  "test": {
+    "input": {
+      "vins": "1HGCM82633A004352"
+    },
+    "expect": {
+      "make": "Honda",
+      "model": "Accord",
+      "year": 2003
+    }
+  },
+  "page": {
+    "path": "/lookup/vin",
+    "label": "VIN decoder",
+    "updated": "2026-12-22",
+    "searches": "vin decoder 246,000, vin number lookup 135,000 and recall check by vin 6,600 US searches a month (2026-12-22)",
+    "seo_title": "VIN Decoder: up to 20 VINs at Once, with Recalls | hedwigai",
+    "description": "Decode up to 20 VINs at once: year, make, model, trim, engine and plant from NHTSA, the recalls for each model, and any VIN with a typing error.",
+    "heading": "Decode up to 20 VINs at once",
+    "lede": "Paste one VIN or a list and get the year, make, model, engine and plant for each, the recalls for that model, and a warning on any VIN with a typing error. Free with an account: 3 checks a day.",
+    "button": "Decode",
+    "examples": [
+      {
+        "label": "a 2003 Honda",
+        "input": {
+          "vins": "1HGCM82633A004352"
+        }
+      },
+      {
+        "label": "the same VIN with a typing error",
+        "input": {
+          "vins": "1HGCM82633A00435X"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Paste the VINs",
+        "body": "One, or up to 20 separated by spaces, commas or new lines."
+      },
+      {
+        "title": "NHTSA decodes them",
+        "body": "The US road safety agency's own decoder, from what each manufacturer files."
+      },
+      {
+        "title": "One row per vehicle",
+        "body": "Year, make, model, trim, engine, plant, recalls for the model, and whether the VIN is valid."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I decode a VIN for free?",
+        "a": "Paste the 17 characters above. The answer comes from the decoder of NHTSA, the US road safety agency. You can also use NHTSA's own page, vpic.nhtsa.dot.gov/decoder. This one takes a list and adds the recalls for each model."
+      },
+      {
+        "q": "How do I check whether my car has an open recall?",
+        "a": "The recall count here is for the model and year, so it says what to look into, not what applies to your car. To check one vehicle, type its VIN at nhtsa.gov/recalls, which shows recalls that have not been repaired."
+      },
+      {
+        "q": "What does each part of a VIN mean?",
+        "a": "Characters 1 to 3 name the manufacturer, 4 to 8 describe the vehicle, 9 is a check digit that catches typing errors, 10 is the model year, 11 is the plant and 12 to 17 are the serial number."
+      },
+      {
+        "q": "Why does it say my VIN has an error?",
+        "a": "The ninth character is worked out from the other sixteen, so one wrong character usually shows. Look for a zero typed as the letter O or a one typed as the letter I: a VIN never contains I, O or Q."
+      },
+      {
+        "q": "Does a VIN show the owner or accident history?",
+        "a": "No. A VIN describes how the vehicle was built. Owners are in state records, which are private, and accident history is sold by vehicle history services."
+      }
+    ],
+    "next": {
+      "text": "hedwigai can decode a whole fleet list and save it in a workbook, one row per vehicle, with the recalls for each model.",
+      "button": "Build a fleet table",
+      "prompt": "Build a workbook from my list of VINs: one row per vehicle with year, make, model, engine and the recalls listed for that model."
+    }
+  }
+}
