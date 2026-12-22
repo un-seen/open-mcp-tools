@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "slug": "federal-contracts",
+      "title": "US federal contracts by company or keyword",
+      "summary": "US federal contracts and who won them, by company or by what was bought, with amount, agency and dates.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+        "command": [
+          "federal-contracts"
+        ]
+      },
+      "tool": "find_contracts",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "company": {
+            "type": "string",
+            "title": "Company",
+            "description": "Such as Palantir",
+            "maxLength": 120
+          },
+          "keyword": {
+            "type": "string",
+            "title": "What was bought",
+            "description": "Such as cybersecurity",
+            "maxLength": 80
+          },
+          "state": {
+            "type": "string",
+            "title": "Company's state",
+            "description": "Two letters, such as VA",
+            "maxLength": 2
+          },
+          "since": {
+            "type": "string",
+            "title": "Active since",
+            "description": "A date, such as 2026-01-31. The last year unless given",
+            "maxLength": 10
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Rows to return, 50 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "company",
+          "label": "Company"
+        },
+        {
+          "key": "amount_usd",
+          "label": "Obligated",
+          "format": "usd"
+        },
+        {
+          "key": "agency",
+          "label": "Agency"
+        },
+        {
+          "key": "office",
+          "label": "Office"
+        },
+        {
+          "key": "start",
+          "label": "Start",
+          "format": "date"
+        },
+        {
+          "key": "end",
+          "label": "End",
+          "format": "date"
+        },
+        {
+          "key": "description",
+          "label": "What for"
+        },
+        {
+          "key": "award_id",
+          "label": "Award ID"
+        },
+        {
+          "key": "url",
+          "label": "Record",
+          "format": "link"
+        }
+      ],
+      "hosts": [
+        "api.usaspending.gov"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "USAspending.gov",
+        "url": "https://www.usaspending.gov/search",
+        "rights": "Public data, published by the US Department of the Treasury.",
+        "attribution": "USAspending.gov, US Department of the Treasury. Public data."
+      },
+      "test": {
+        "input": {
+          "company": "Palantir",
+          "since": "2025-10-01"
+        },
+        "expect": {
+          "award_id": "W9128Z26FA001"
+        }
+      },
+      "page": {
+        "path": "/federal-contract-search",
+        "label": "Federal contract search",
+        "updated": "2026-12-22",
+        "searches": "government contracts awarded 590 and federal contracts search 260 US searches a month (2026-12-22)",
+        "seo_title": "Federal Contract Search: Who Won What, by Company | hedwigai",
+        "description": "Search US federal contracts by company or by what was bought. See the winner, amount, agency and dates, each linked to its USAspending record.",
+        "heading": "Federal contract search: who won what",
+        "lede": "Search US government contracts by company or by what was bought, largest first, with the agency, the amount and the end date. Free with an account: 3 checks a day.",
+        "button": "Search contracts",
+        "examples": [
+          {
+            "label": "Palantir",
+            "input": {
+              "company": "Palantir"
+            }
+          },
+          {
+            "label": "cybersecurity in Virginia",
+            "input": {
+              "keyword": "cybersecurity",
+              "state": "VA"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a company or a purchase",
+            "body": "A company's name, or a word for what was bought, such as cybersecurity."
+          },
+          {
+            "title": "USAspending.gov is asked",
+            "body": "The US Treasury's public record of federal spending."
+          },
+          {
+            "title": "Each contract and its winner",
+            "body": "The amount, agency, start and end dates, and a link to the official record."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I find out which government contracts a company has?",
+            "a": "Type the company's name above. A company can hold contracts under several legal names, so check the Company column: Palantir's appear under both Palantir USG and Palantir Technologies."
+          },
+          {
+            "q": "What does the amount mean?",
+            "a": "It is the money the government has committed to the contract so far, called the obligated amount. It is not the most the contract could be worth, and it goes up or down as the contract is changed."
+          },
+          {
+            "q": "How recent is the data?",
+            "a": "Most agencies report within weeks. Contracts from the Department of Defense are held back for 90 days, so a recent defense award may not be here yet."
+          },
+          {
+            "q": "How do I find contracts that are about to end?",
+            "a": "Look at the End column. A contract close to its end date is often bid again, so it shows a company that may lose work and an agency that may be buying. Options and extensions can move the date."
+          },
+          {
+            "q": "Are subcontractors included?",
+            "a": "No. Each row is the company that holds the contract with the government. Companies working under it are not shown here."
+          }
+        ],
+        "next": {
+          "text": "hedwigai keeps a workbook of the companies winning contracts in your field, with what each one sells and when its contracts end. It can then look for people to contact, which uses your credit.",
+          "button": "List the winners in my field",
+          "prompt": "List the companies that won US federal cybersecurity contracts in the last year in a workbook, one row each with total obligated, agencies, the next contract to end and its link."
+        }
+      }
+    },
+    {
+      "slug": "npi-lookup",
+      "title": "US healthcare providers by NPI, name or place",
+      "summary": "US doctors, dentists, clinics and hospitals from the NPI registry, by number, name, or specialty and place.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+        "command": [
+          "npi-lookup"
+        ]
+      },
+      "tool": "find_providers",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "A person or organization, such as Mayo Clinic",
+            "maxLength": 120
+          },
+          "npi": {
+            "type": "string",
+            "title": "NPI number",
+            "description": "Ten digits, such as 1003000126",
+            "maxLength": 14
+          },
+          "specialty": {
+            "type": "string",
+            "title": "Specialty",
+            "description": "Such as Dentist or Cardiology",
+            "maxLength": 80
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "description": "Such as Austin",
+            "maxLength": 60
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "Two letters, such as TX",
+            "maxLength": 2
+          },
+          "zip": {
+            "type": "string",
+            "title": "ZIP code",
+            "description": "Such as 78701",
+            "maxLength": 10
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return, 50 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "name",
+          "label": "Name"
+        },
+        {
+          "key": "npi",
+          "label": "NPI"
+        },
+        {
+          "key": "credential",
+          "label": "Credential"
+        },
+        {
+          "key": "kind",
+          "label": "Kind"
+        },
+        {
+          "key": "specialty",
+          "label": "Specialty"
+        },
+        {
+          "key": "address",
+          "label": "Practice address"
+        },
+        {
+          "key": "city",
+          "label": "City"
+        },
+        {
+          "key": "state",
+          "label": "State"
+        },
+        {
+          "key": "zip",
+          "label": "ZIP"
+        },
+        {
+          "key": "phone",
+          "label": "Phone"
+        },
+        {
+          "key": "active",
+          "label": "Active",
+          "format": "yesno"
+        },
+        {
+          "key": "updated",
+          "label": "Updated",
+          "format": "date"
+        }
+      ],
+      "hosts": [
+        "npiregistry.cms.hhs.gov"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "NPI registry (NPPES)",
+        "url": "https://npiregistry.cms.hhs.gov/search",
+        "rights": "Public data, published by the Centers for Medicare & Medicaid Services.",
+        "attribution": "National Plan and Provider Enumeration System (NPPES), Centers for Medicare & Medicaid Services. Public data."
+      },
+      "test": {
+        "input": {
+          "npi": "1003000126"
+        },
+        "expect": {
+          "npi": "1003000126",
+          "kind": "Individual"
+        }
+      },
+      "page": {
+        "path": "/npi-lookup",
+        "label": "NPI lookup",
+        "updated": "2026-12-22",
+        "searches": "npi lookup 246,000 and npi number lookup 33,100 US searches a month (2026-12-22)",
+        "seo_title": "NPI Lookup: by Number, Name, or Specialty and City | hedwigai",
+        "description": "Look up any US healthcare provider in the NPI registry by number, by name, or by specialty and city, with the practice address and phone.",
+        "heading": "NPI lookup by number, name, or specialty and city",
+        "lede": "Find a US doctor, dentist, clinic or hospital in the federal registry, or list every provider of one specialty in a city. Free with an account: 3 checks a day.",
+        "button": "Look up providers",
+        "examples": [
+          {
+            "label": "1003000126",
+            "input": {
+              "npi": "1003000126"
+            }
+          },
+          {
+            "label": "Mayo Clinic",
+            "input": {
+              "name": "Mayo Clinic"
+            }
+          },
+          {
+            "label": "dentists in Austin, TX",
+            "input": {
+              "specialty": "Dentist",
+              "city": "Austin",
+              "state": "TX"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a number, a name or a place",
+            "body": "An NPI, a person or organization, or a specialty with a city, state or ZIP code."
+          },
+          {
+            "title": "The federal registry is asked",
+            "body": "The NPI registry, published by the Centers for Medicare & Medicaid Services."
+          },
+          {
+            "title": "Who they are and where they work",
+            "body": "NPI, credential, specialty, practice address and phone, and when the record was last updated."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What is an NPI number?",
+            "a": "A National Provider Identifier: the ten-digit number US healthcare providers use on claims and other standard transactions. A person keeps the same number when they move or change jobs."
+          },
+          {
+            "q": "How do I find a provider's NPI by name?",
+            "a": "Type the name above. For a person, use the first and last name, and add the state if the name is common. For a clinic or hospital, type the start of its registered name, which can differ from the name on its sign."
+          },
+          {
+            "q": "What is the difference between an individual and an organization NPI?",
+            "a": "An individual NPI (type 1) belongs to one person, such as a dentist. An organization NPI (type 2) belongs to a practice, hospital or pharmacy. A dentist who owns a practice often has one of each, and a large hospital can have many."
+          },
+          {
+            "q": "Does an NPI prove that a provider is licensed?",
+            "a": "No. The registry shows what the provider reported. To check a license, use the state licensing board."
+          },
+          {
+            "q": "Can I get a list of every dentist or doctor in a city?",
+            "a": "Yes. Type the specialty with the city and state. This page shows up to 50 providers. The addresses are practice locations, and the registry has no email addresses."
+          }
+        ],
+        "next": {
+          "text": "hedwigai turns a specialty and an area into a prospect list in a workbook: each practice with its address, phone and specialty. It can then look for work email addresses, which uses your credit.",
+          "button": "Build a provider list",
+          "prompt": "Build a workbook of dental practices in Austin, TX from the NPI registry, one row each with name, NPI, address, phone and specialty."
+        }
+      }
+    },
+    {
+      "slug": "uk-sold-prices",
+      "title": "UK sold house prices",
+      "summary": "Every recorded home sale at a postcode in England or Wales since 1995, with price, date, type and tenure.",
+      "run": {
+        "runtime": "python",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+        "command": [
+          "uk-sold-prices"
+        ]
+      },
+      "tool": "sold_prices",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "postcode"
+        ],
+        "properties": {
+          "postcode": {
+            "type": "string",
+            "title": "Postcode",
+            "description": "A full postcode, such as M20 2WS",
+            "maxLength": 10
+          },
+          "type": {
+            "type": "string",
+            "title": "Type of home",
+            "enum": [
+              "detached",
+              "semi-detached",
+              "terraced",
+              "flat"
+            ],
+            "description": "Leave empty for all"
+          },
+          "since": {
+            "type": "integer",
+            "title": "Sold since",
+            "minimum": 1995,
+            "maximum": 2100,
+            "description": "A year, such as 2015"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Rows to return, 50 unless given"
+          }
+        }
+      },
+      "columns": [
+        {
+          "key": "date",
+          "label": "Sold",
+          "format": "date"
+        },
+        {
+          "key": "price_gbp",
+          "label": "Price",
+          "format": "gbp"
+        },
+        {
+          "key": "address",
+          "label": "Address"
+        },
+        {
+          "key": "town",
+          "label": "Town"
+        },
+        {
+          "key": "type",
+          "label": "Type"
+        },
+        {
+          "key": "tenure",
+          "label": "Tenure"
+        },
+        {
+          "key": "new_build",
+          "label": "New build",
+          "format": "yesno"
+        }
+      ],
+      "hosts": [
+        "landregistry.data.gov.uk"
+      ],
+      "licence": "MIT",
+      "data": {
+        "source": "HM Land Registry Price Paid Data",
+        "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+        "rights": "Open Government Licence v3.0. Address data may be shown in a residential property price service or used for personal, non-commercial purposes; any other use needs Royal Mail's permission.",
+        "attribution": "Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0."
+      },
+      "test": {
+        "input": {
+          "postcode": "M20 2WS",
+          "type": "flat"
+        },
+        "expect": {
+          "date": "2025-11-27",
+          "price_gbp": 360000
+        }
+      },
+      "page": {
+        "path": "/uk-sold-prices",
+        "label": "UK sold house prices",
+        "updated": "2026-12-22",
+        "searches": "house sold prices 74,000 and land registry sold prices 14,800 UK searches a month (2026-12-22)",
+        "seo_title": "Sold House Prices by Postcode, from Land Registry | hedwigai",
+        "description": "Type a postcode in England or Wales and see every recorded home sale since 1995: price, date, address, type and tenure, from HM Land Registry.",
+        "heading": "Sold house prices by postcode",
+        "lede": "See what homes at a postcode in England or Wales sold for, every sale since 1995, from HM Land Registry. Free with an account: 3 checks a day.",
+        "button": "Show sold prices",
+        "examples": [
+          {
+            "label": "M20 2WS",
+            "input": {
+              "postcode": "M20 2WS"
+            }
+          },
+          {
+            "label": "flats at M20 2WS",
+            "input": {
+              "postcode": "M20 2WS",
+              "type": "flat"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "title": "Type a postcode",
+            "body": "A full one, such as M20 2WS. Add a type of home or a year to narrow it."
+          },
+          {
+            "title": "HM Land Registry is asked",
+            "body": "Its Price Paid Data records the price of each sale lodged for registration."
+          },
+          {
+            "title": "Every sale, newest first",
+            "body": "The date, price, address, type of home and whether it is freehold or leasehold."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I find out what a house sold for?",
+            "a": "Type its postcode above and find the address in the list. Each row is one sale, so a house that sold three times since 1995 has three rows. The price is what was paid, not what was asked."
+          },
+          {
+            "q": "How recent are Land Registry sold prices?",
+            "a": "A sale appears once it is registered, which HM Land Registry says typically takes between 2 weeks and 2 months. The last two months are therefore incomplete, and a few sales take longer."
+          },
+          {
+            "q": "Does this cover Scotland and Northern Ireland?",
+            "a": "No. HM Land Registry covers England and Wales. Registers of Scotland keeps the prices for Scotland, and Land & Property Services does for Northern Ireland."
+          },
+          {
+            "q": "Why is a sale missing?",
+            "a": "It may not be registered yet, it may have been before 1995, or it may not have been a home. This page leaves out shops, offices and land, because the terms of the address data allow addresses to be shown for home prices only."
+          },
+          {
+            "q": "Is a sold price the same as a valuation?",
+            "a": "No. It is what one buyer paid on one date. To judge a home today, compare the same type of home sold nearby in the last year or two, and allow for its size and condition, which the register does not record."
+          }
+        ],
+        "next": {
+          "text": "Give hedwigai a list of postcodes and it puts every sale in one workbook, with the median price by postcode and type of home. You can export it to Excel.",
+          "button": "Compare several postcodes",
+          "prompt": "Compare sold home prices for these postcodes in one workbook, with a row for each sale and the median by postcode and type: M20 2WS, "
+        }
+      }
+    }
+  ]
+}

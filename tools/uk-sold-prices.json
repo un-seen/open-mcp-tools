@@ -1,0 +1,172 @@
+{
+  "slug": "uk-sold-prices",
+  "title": "UK sold house prices",
+  "summary": "Every recorded home sale at a postcode in England or Wales since 1995, with price, date, type and tenure.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+    "command": [
+      "uk-sold-prices"
+    ]
+  },
+  "tool": "sold_prices",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "postcode"
+    ],
+    "properties": {
+      "postcode": {
+        "type": "string",
+        "title": "Postcode",
+        "description": "A full postcode, such as M20 2WS",
+        "maxLength": 10
+      },
+      "type": {
+        "type": "string",
+        "title": "Type of home",
+        "enum": [
+          "detached",
+          "semi-detached",
+          "terraced",
+          "flat"
+        ],
+        "description": "Leave empty for all"
+      },
+      "since": {
+        "type": "integer",
+        "title": "Sold since",
+        "minimum": 1995,
+        "maximum": 2100,
+        "description": "A year, such as 2015"
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "description": "Rows to return, 50 unless given"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "date",
+      "label": "Sold",
+      "format": "date"
+    },
+    {
+      "key": "price_gbp",
+      "label": "Price",
+      "format": "gbp"
+    },
+    {
+      "key": "address",
+      "label": "Address"
+    },
+    {
+      "key": "town",
+      "label": "Town"
+    },
+    {
+      "key": "type",
+      "label": "Type"
+    },
+    {
+      "key": "tenure",
+      "label": "Tenure"
+    },
+    {
+      "key": "new_build",
+      "label": "New build",
+      "format": "yesno"
+    }
+  ],
+  "hosts": [
+    "landregistry.data.gov.uk"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "HM Land Registry Price Paid Data",
+    "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+    "rights": "Open Government Licence v3.0. Address data may be shown in a residential property price service or used for personal, non-commercial purposes; any other use needs Royal Mail's permission.",
+    "attribution": "Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0."
+  },
+  "test": {
+    "input": {
+      "postcode": "M20 2WS",
+      "type": "flat"
+    },
+    "expect": {
+      "date": "2025-11-27",
+      "price_gbp": 360000
+    }
+  },
+  "page": {
+    "path": "/uk-sold-prices",
+    "label": "UK sold house prices",
+    "updated": "2026-12-22",
+    "searches": "house sold prices 74,000 and land registry sold prices 14,800 UK searches a month (2026-12-22)",
+    "seo_title": "Sold House Prices by Postcode, from Land Registry | hedwigai",
+    "description": "Type a postcode in England or Wales and see every recorded home sale since 1995: price, date, address, type and tenure, from HM Land Registry.",
+    "heading": "Sold house prices by postcode",
+    "lede": "See what homes at a postcode in England or Wales sold for, every sale since 1995, from HM Land Registry. Free with an account: 3 checks a day.",
+    "button": "Show sold prices",
+    "examples": [
+      {
+        "label": "M20 2WS",
+        "input": {
+          "postcode": "M20 2WS"
+        }
+      },
+      {
+        "label": "flats at M20 2WS",
+        "input": {
+          "postcode": "M20 2WS",
+          "type": "flat"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type a postcode",
+        "body": "A full one, such as M20 2WS. Add a type of home or a year to narrow it."
+      },
+      {
+        "title": "HM Land Registry is asked",
+        "body": "Its Price Paid Data records the price of each sale lodged for registration."
+      },
+      {
+        "title": "Every sale, newest first",
+        "body": "The date, price, address, type of home and whether it is freehold or leasehold."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I find out what a house sold for?",
+        "a": "Type its postcode above and find the address in the list. Each row is one sale, so a house that sold three times since 1995 has three rows. The price is what was paid, not what was asked."
+      },
+      {
+        "q": "How recent are Land Registry sold prices?",
+        "a": "A sale appears once it is registered, which HM Land Registry says typically takes between 2 weeks and 2 months. The last two months are therefore incomplete, and a few sales take longer."
+      },
+      {
+        "q": "Does this cover Scotland and Northern Ireland?",
+        "a": "No. HM Land Registry covers England and Wales. Registers of Scotland keeps the prices for Scotland, and Land & Property Services does for Northern Ireland."
+      },
+      {
+        "q": "Why is a sale missing?",
+        "a": "It may not be registered yet, it may have been before 1995, or it may not have been a home. This page leaves out shops, offices and land, because the terms of the address data allow addresses to be shown for home prices only."
+      },
+      {
+        "q": "Is a sold price the same as a valuation?",
+        "a": "No. It is what one buyer paid on one date. To judge a home today, compare the same type of home sold nearby in the last year or two, and allow for its size and condition, which the register does not record."
+      }
+    ],
+    "next": {
+      "text": "Give hedwigai a list of postcodes and it puts every sale in one workbook, with the median price by postcode and type of home. You can export it to Excel.",
+      "button": "Compare several postcodes",
+      "prompt": "Compare sold home prices for these postcodes in one workbook, with a row for each sale and the median by postcode and type: M20 2WS, "
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "slug": "federal-contracts",
+  "title": "US federal contracts by company or keyword",
+  "summary": "US federal contracts and who won them, by company or by what was bought, with amount, agency and dates.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+    "command": [
+      "federal-contracts"
+    ]
+  },
+  "tool": "find_contracts",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "company": {
+        "type": "string",
+        "title": "Company",
+        "description": "Such as Palantir",
+        "maxLength": 120
+      },
+      "keyword": {
+        "type": "string",
+        "title": "What was bought",
+        "description": "Such as cybersecurity",
+        "maxLength": 80
+      },
+      "state": {
+        "type": "string",
+        "title": "Company's state",
+        "description": "Two letters, such as VA",
+        "maxLength": 2
+      },
+      "since": {
+        "type": "string",
+        "title": "Active since",
+        "description": "A date, such as 2026-01-31. The last year unless given",
+        "maxLength": 10
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Rows to return, 50 unless given"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "company",
+      "label": "Company"
+    },
+    {
+      "key": "amount_usd",
+      "label": "Obligated",
+      "format": "usd"
+    },
+    {
+      "key": "agency",
+      "label": "Agency"
+    },
+    {
+      "key": "office",
+      "label": "Office"
+    },
+    {
+      "key": "start",
+      "label": "Start",
+      "format": "date"
+    },
+    {
+      "key": "end",
+      "label": "End",
+      "format": "date"
+    },
+    {
+      "key": "description",
+      "label": "What for"
+    },
+    {
+      "key": "award_id",
+      "label": "Award ID"
+    },
+    {
+      "key": "url",
+      "label": "Record",
+      "format": "link"
+    }
+  ],
+  "hosts": [
+    "api.usaspending.gov"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "USAspending.gov",
+    "url": "https://www.usaspending.gov/search",
+    "rights": "Public data, published by the US Department of the Treasury.",
+    "attribution": "USAspending.gov, US Department of the Treasury. Public data."
+  },
+  "test": {
+    "input": {
+      "company": "Palantir",
+      "since": "2025-10-01"
+    },
+    "expect": {
+      "award_id": "W9128Z26FA001"
+    }
+  },
+  "page": {
+    "path": "/federal-contract-search",
+    "label": "Federal contract search",
+    "updated": "2026-12-22",
+    "searches": "government contracts awarded 590 and federal contracts search 260 US searches a month (2026-12-22)",
+    "seo_title": "Federal Contract Search: Who Won What, by Company | hedwigai",
+    "description": "Search US federal contracts by company or by what was bought. See the winner, amount, agency and dates, each linked to its USAspending record.",
+    "heading": "Federal contract search: who won what",
+    "lede": "Search US government contracts by company or by what was bought, largest first, with the agency, the amount and the end date. Free with an account: 3 checks a day.",
+    "button": "Search contracts",
+    "examples": [
+      {
+        "label": "Palantir",
+        "input": {
+          "company": "Palantir"
+        }
+      },
+      {
+        "label": "cybersecurity in Virginia",
+        "input": {
+          "keyword": "cybersecurity",
+          "state": "VA"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type a company or a purchase",
+        "body": "A company's name, or a word for what was bought, such as cybersecurity."
+      },
+      {
+        "title": "USAspending.gov is asked",
+        "body": "The US Treasury's public record of federal spending."
+      },
+      {
+        "title": "Each contract and its winner",
+        "body": "The amount, agency, start and end dates, and a link to the official record."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do I find out which government contracts a company has?",
+        "a": "Type the company's name above. A company can hold contracts under several legal names, so check the Company column: Palantir's appear under both Palantir USG and Palantir Technologies."
+      },
+      {
+        "q": "What does the amount mean?",
+        "a": "It is the money the government has committed to the contract so far, called the obligated amount. It is not the most the contract could be worth, and it goes up or down as the contract is changed."
+      },
+      {
+        "q": "How recent is the data?",
+        "a": "Most agencies report within weeks. Contracts from the Department of Defense are held back for 90 days, so a recent defense award may not be here yet."
+      },
+      {
+        "q": "How do I find contracts that are about to end?",
+        "a": "Look at the End column. A contract close to its end date is often bid again, so it shows a company that may lose work and an agency that may be buying. Options and extensions can move the date."
+      },
+      {
+        "q": "Are subcontractors included?",
+        "a": "No. Each row is the company that holds the contract with the government. Companies working under it are not shown here."
+      }
+    ],
+    "next": {
+      "text": "hedwigai keeps a workbook of the companies winning contracts in your field, with what each one sells and when its contracts end. It can then look for people to contact, which uses your credit.",
+      "button": "List the winners in my field",
+      "prompt": "List the companies that won US federal cybersecurity contracts in the last year in a workbook, one row each with total obligated, agencies, the next contract to end and its link."
+    }
+  }
+}

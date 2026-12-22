@@ -1,0 +1,206 @@
+{
+  "slug": "npi-lookup",
+  "title": "US healthcare providers by NPI, name or place",
+  "summary": "US doctors, dentists, clinics and hospitals from the NPI registry, by number, name, or specialty and place.",
+  "run": {
+    "runtime": "python",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+    "command": [
+      "npi-lookup"
+    ]
+  },
+  "tool": "find_providers",
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Name",
+        "description": "A person or organization, such as Mayo Clinic",
+        "maxLength": 120
+      },
+      "npi": {
+        "type": "string",
+        "title": "NPI number",
+        "description": "Ten digits, such as 1003000126",
+        "maxLength": 14
+      },
+      "specialty": {
+        "type": "string",
+        "title": "Specialty",
+        "description": "Such as Dentist or Cardiology",
+        "maxLength": 80
+      },
+      "city": {
+        "type": "string",
+        "title": "City",
+        "description": "Such as Austin",
+        "maxLength": 60
+      },
+      "state": {
+        "type": "string",
+        "title": "State",
+        "description": "Two letters, such as TX",
+        "maxLength": 2
+      },
+      "zip": {
+        "type": "string",
+        "title": "ZIP code",
+        "description": "Such as 78701",
+        "maxLength": 10
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "description": "Rows to return, 50 unless given"
+      }
+    }
+  },
+  "columns": [
+    {
+      "key": "name",
+      "label": "Name"
+    },
+    {
+      "key": "npi",
+      "label": "NPI"
+    },
+    {
+      "key": "credential",
+      "label": "Credential"
+    },
+    {
+      "key": "kind",
+      "label": "Kind"
+    },
+    {
+      "key": "specialty",
+      "label": "Specialty"
+    },
+    {
+      "key": "address",
+      "label": "Practice address"
+    },
+    {
+      "key": "city",
+      "label": "City"
+    },
+    {
+      "key": "state",
+      "label": "State"
+    },
+    {
+      "key": "zip",
+      "label": "ZIP"
+    },
+    {
+      "key": "phone",
+      "label": "Phone"
+    },
+    {
+      "key": "active",
+      "label": "Active",
+      "format": "yesno"
+    },
+    {
+      "key": "updated",
+      "label": "Updated",
+      "format": "date"
+    }
+  ],
+  "hosts": [
+    "npiregistry.cms.hhs.gov"
+  ],
+  "licence": "MIT",
+  "data": {
+    "source": "NPI registry (NPPES)",
+    "url": "https://npiregistry.cms.hhs.gov/search",
+    "rights": "Public data, published by the Centers for Medicare & Medicaid Services.",
+    "attribution": "National Plan and Provider Enumeration System (NPPES), Centers for Medicare & Medicaid Services. Public data."
+  },
+  "test": {
+    "input": {
+      "npi": "1003000126"
+    },
+    "expect": {
+      "npi": "1003000126",
+      "kind": "Individual"
+    }
+  },
+  "page": {
+    "path": "/npi-lookup",
+    "label": "NPI lookup",
+    "updated": "2026-12-22",
+    "searches": "npi lookup 246,000 and npi number lookup 33,100 US searches a month (2026-12-22)",
+    "seo_title": "NPI Lookup: by Number, Name, or Specialty and City | hedwigai",
+    "description": "Look up any US healthcare provider in the NPI registry by number, by name, or by specialty and city, with the practice address and phone.",
+    "heading": "NPI lookup by number, name, or specialty and city",
+    "lede": "Find a US doctor, dentist, clinic or hospital in the federal registry, or list every provider of one specialty in a city. Free with an account: 3 checks a day.",
+    "button": "Look up providers",
+    "examples": [
+      {
+        "label": "1003000126",
+        "input": {
+          "npi": "1003000126"
+        }
+      },
+      {
+        "label": "Mayo Clinic",
+        "input": {
+          "name": "Mayo Clinic"
+        }
+      },
+      {
+        "label": "dentists in Austin, TX",
+        "input": {
+          "specialty": "Dentist",
+          "city": "Austin",
+          "state": "TX"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "title": "Type a number, a name or a place",
+        "body": "An NPI, a person or organization, or a specialty with a city, state or ZIP code."
+      },
+      {
+        "title": "The federal registry is asked",
+        "body": "The NPI registry, published by the Centers for Medicare & Medicaid Services."
+      },
+      {
+        "title": "Who they are and where they work",
+        "body": "NPI, credential, specialty, practice address and phone, and when the record was last updated."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is an NPI number?",
+        "a": "A National Provider Identifier: the ten-digit number US healthcare providers use on claims and other standard transactions. A person keeps the same number when they move or change jobs."
+      },
+      {
+        "q": "How do I find a provider's NPI by name?",
+        "a": "Type the name above. For a person, use the first and last name, and add the state if the name is common. For a clinic or hospital, type the start of its registered name, which can differ from the name on its sign."
+      },
+      {
+        "q": "What is the difference between an individual and an organization NPI?",
+        "a": "An individual NPI (type 1) belongs to one person, such as a dentist. An organization NPI (type 2) belongs to a practice, hospital or pharmacy. A dentist who owns a practice often has one of each, and a large hospital can have many."
+      },
+      {
+        "q": "Does an NPI prove that a provider is licensed?",
+        "a": "No. The registry shows what the provider reported. To check a license, use the state licensing board."
+      },
+      {
+        "q": "Can I get a list of every dentist or doctor in a city?",
+        "a": "Yes. Type the specialty with the city and state. This page shows up to 50 providers. The addresses are practice locations, and the registry has no email addresses."
+      }
+    ],
+    "next": {
+      "text": "hedwigai turns a specialty and an area into a prospect list in a workbook: each practice with its address, phone and specialty. It can then look for work email addresses, which uses your credit.",
+      "button": "Build a provider list",
+      "prompt": "Build a workbook of dental practices in Austin, TX from the NPI registry, one row each with name, NPI, address, phone and specialty."
+    }
+  }
+}
