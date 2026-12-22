@@ -4,7 +4,7 @@
   "summary": "US nursing homes by name, chain, owner or place, with star ratings, staffing hours, owner and fines.",
   "run": {
     "runtime": "python",
-    "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@6cfadf9b6494ee9e2e449791bd08862a4d5fdf06",
     "command": [
       "nursing-homes"
     ]

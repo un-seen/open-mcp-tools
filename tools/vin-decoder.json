@@ -4,7 +4,7 @@
   "summary": "Year, make, model, engine and plant for up to 20 VINs at once, with the recalls listed for each model.",
   "run": {
     "runtime": "python",
-    "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@6cfadf9b6494ee9e2e449791bd08862a4d5fdf06",
     "command": [
       "vin-decoder"
     ]

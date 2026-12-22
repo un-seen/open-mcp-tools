@@ -7,7 +7,7 @@
       "summary": "What drug and device companies paid a US doctor, or what one company paid each year, from Open Payments.",
       "run": {
         "runtime": "python",
-        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@6cfadf9b6494ee9e2e449791bd08862a4d5fdf06",
         "command": [
           "doctor-payments"
         ]
@@ -190,7 +190,7 @@
       "summary": "Whether a person or business is excluded from US federal healthcare programs, by name or NPI.",
       "run": {
         "runtime": "python",
-        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@6cfadf9b6494ee9e2e449791bd08862a4d5fdf06",
         "command": [
           "exclusion-check"
         ]
@@ -542,7 +542,7 @@
       "summary": "Hospitals in a US state or city, most beds first, with owner type, star rating, address and phone.",
       "run": {
         "runtime": "python",
-        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@6cfadf9b6494ee9e2e449791bd08862a4d5fdf06",
         "command": [
           "hospital-lookup"
         ]
@@ -737,7 +737,7 @@
       "summary": "US doctors, dentists, clinics and hospitals from the NPI registry, by number, name, or specialty and place.",
       "run": {
         "runtime": "python",
-        "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@6cfadf9b6494ee9e2e449791bd08862a4d5fdf06",
         "command": [
           "npi-lookup"
         ]
@@ -943,7 +943,7 @@
       "summary": "US nursing homes by name, chain, owner or place, with star ratings, staffing hours, owner and fines.",
       "run": {
         "runtime": "python",
-        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@6cfadf9b6494ee9e2e449791bd08862a4d5fdf06",
         "command": [
           "nursing-homes"
         ]
@@ -1339,7 +1339,7 @@
       "summary": "Year, make, model, engine and plant for up to 20 VINs at once, with the recalls listed for each model.",
       "run": {
         "runtime": "python",
-        "package": "git+https://github.com/un-seen/open-mcp-tools@976f770a7c5609ab11f4c53c7141e61720e21d62",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@6cfadf9b6494ee9e2e449791bd08862a4d5fdf06",
         "command": [
           "vin-decoder"
         ]

@@ -300,7 +300,7 @@
         "ccn": "450358"
       },
       {
-        "name": "University Of Texas Medical Branch",
+        "name": "University of Texas Medical Branch",
         "beds": 1236,
         "city": "Galveston",
         "state": "TX",
@@ -540,7 +540,7 @@
         "read_on": "2026-11-01"
       },
       {
-        "name": "Querencia At Barton Creek",
+        "name": "Querencia at Barton Creek",
         "city": "Austin",
         "state": "TX",
         "zip": "78735",
@@ -562,7 +562,7 @@
         "read_on": "2026-11-01"
       },
       {
-        "name": "The Arbour At Westminster Manor",
+        "name": "The Arbour at Westminster Manor",
         "city": "Austin",
         "state": "TX",
         "zip": "78731",
@@ -584,7 +584,7 @@
         "read_on": "2026-11-01"
       },
       {
-        "name": "The Center At Parmer",
+        "name": "The Center at Parmer",
         "city": "Austin",
         "state": "TX",
         "zip": "78717",
@@ -595,7 +595,7 @@
         "beds": 80,
         "nurse_hours": 4.65,
         "turnover": 53.8,
-        "legal_owner": "Center At Parmer, LLC",
+        "legal_owner": "Center at Parmer, LLC",
         "ownership": "For profit - Individual",
         "chain": "Veritas Management Group",
         "fines": 0,
@@ -606,7 +606,7 @@
         "read_on": "2026-11-01"
       },
       {
-        "name": "Oakcrest Nursing And Rehabilitation Center",
+        "name": "Oakcrest Nursing and Rehabilitation Center",
         "city": "Austin",
         "state": "TX",
         "zip": "78724",
@@ -650,7 +650,7 @@
         "read_on": "2026-11-01"
       },
       {
-        "name": "Barton Valley Rehabilitation And Healthcare Center",
+        "name": "Barton Valley Rehabilitation and Healthcare Center",
         "city": "Austin",
         "state": "TX",
         "zip": "78735",
@@ -661,7 +661,7 @@
         "beds": 126,
         "nurse_hours": 3.66,
         "turnover": 37.8,
-        "legal_owner": "Nexion Health At Austin, Inc.",
+        "legal_owner": "Nexion Health at Austin, Inc.",
         "ownership": "Government - Hospital district",
         "chain": "Nexion Health",
         "fines": 0,

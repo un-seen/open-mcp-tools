@@ -4,7 +4,7 @@
   "summary": "US doctors, dentists, clinics and hospitals from the NPI registry, by number, name, or specialty and place.",
   "run": {
     "runtime": "python",
-    "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@6cfadf9b6494ee9e2e449791bd08862a4d5fdf06",
     "command": [
       "npi-lookup"
     ]
