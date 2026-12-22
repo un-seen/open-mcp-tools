@@ -65,12 +65,14 @@
       "format": "yesno"
     },
     {
-      "key": "kind",
-      "label": "Kind"
+      "key": "revenue",
+      "label": "Revenue",
+      "format": "usd"
     },
     {
-      "key": "cause",
-      "label": "Cause"
+      "key": "assets",
+      "label": "Assets",
+      "format": "usd"
     },
     {
       "key": "city",
@@ -81,14 +83,12 @@
       "label": "State"
     },
     {
-      "key": "revenue",
-      "label": "Revenue",
-      "format": "usd"
+      "key": "kind",
+      "label": "Kind"
     },
     {
-      "key": "assets",
-      "label": "Assets",
-      "format": "usd"
+      "key": "cause",
+      "label": "Cause"
     },
     {
       "key": "year_end",
