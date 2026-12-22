@@ -1,0 +1,295 @@
+{
+  "federal-contracts": {
+    "label": "Palantir",
+    "read_on": "2026-12-22",
+    "summary": "The largest 50 contracts with activity since 2025-12-22, held by 2 companies. Amounts are the total obligated so far.",
+    "rows": [
+      {
+        "company": "PALANTIR USG INC",
+        "amount_usd": 990796027,
+        "agency": "Department of Defense",
+        "office": "Department of the Army",
+        "start": "2025-10-15",
+        "end": "2029-05-31",
+        "description": "CDAO MSS TASK ORDER OFF OF CONTRACT W519TC25D0039",
+        "award_id": "W9128Z26FA001",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W9128Z26FA001_9700_W519TC25D0039_9700"
+      },
+      {
+        "company": "PALANTIR TECHNOLOGIES INC.",
+        "amount_usd": 170765322,
+        "agency": "Department of Homeland Security",
+        "office": "U.S. Immigration and Customs Enforcement",
+        "start": "2022-09-26",
+        "end": "2027-09-25",
+        "description": "INVESTIGATIVE CASE MANAGEMENT (ICM) OPERATIONS AND MAINTENANCE (O&M) SUPPORT SERVICES AND CUSTOM ENHANCEMENTS",
+        "award_id": "70CTD022FR0000170",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70CTD022FR0000170_7012_GS35F0086U_4730"
+      },
+      {
+        "company": "PALANTIR USG INC",
+        "amount_usd": 145033091,
+        "agency": "Department of Defense",
+        "office": "Department of the Army",
+        "start": "2025-12-11",
+        "end": "2026-12-15",
+        "description": "ARMY VANTAGE DATA ANALYTICS PLATFORM.",
+        "award_id": "W519TC26F0012",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W519TC26F0012_9700_W519TC25D0039_9700"
+      },
+      {
+        "company": "PALANTIR USG INC",
+        "amount_usd": 134588092,
+        "agency": "Department of Defense",
+        "office": "Department of the Army",
+        "start": "2025-08-20",
+        "end": "2026-09-30",
+        "description": "FORSCOM TASK ORDER 1",
+        "award_id": "W519TC25F0331",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W519TC25F0331_9700_W519TC25D0039_9700"
+      },
+      {
+        "company": "PALANTIR USG INC",
+        "amount_usd": 122224386,
+        "agency": "Department of Defense",
+        "office": "Department of the Air Force",
+        "start": "2025-06-16",
+        "end": "2027-03-31",
+        "description": "DATA PLATFORM",
+        "award_id": "FA880625FB009",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA880625FB009_9700_FA880623D0015_9700"
+      },
+      {
+        "company": "PALANTIR USG INC",
+        "amount_usd": 115881106,
+        "agency": "Department of Defense",
+        "office": "Department of the Army",
+        "start": "2026-07-21",
+        "end": "2028-01-21",
+        "description": "THIS REQUIREMENT IS FOR THE PRODUCTION AND DELIVERY OF FOUR TITAN ADVANCED (FMTV) SYSTEMS AND FOUR TITAN BASIC (JLTV) SYSTEMS. THE CONTRACTOR SHALL PROVIDE SOFTWARE ENGINEERING SERVICES, PRODUCT SUPPORT, SUSTAINMENT, TRAINING, AND FIELDING SUPPORT.",
+        "award_id": "W56KGY26FA004",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY26FA004_9700_W519TC25D0039_9700"
+      },
+      {
+        "company": "PALANTIR USG INC",
+        "amount_usd": 106131687,
+        "agency": "Department of Defense",
+        "office": "Department of the Navy",
+        "start": "2026-01-30",
+        "end": "2027-09-29",
+        "description": "OPERATIONAL LEVEL -",
+        "award_id": "N0018926FZ079",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0018926FZ079_9700_W519TC25D0039_9700"
+      },
+      {
+        "company": "PALANTIR USG INC",
+        "amount_usd": 103425091,
+        "agency": "Department of Defense",
+        "office": "Department of the Army",
+        "start": "2024-12-13",
+        "end": "2025-12-15",
+        "description": "SOFTWARE AS A SERVICE (SAAS) MODEL OF ARMY VANTAGE ON BEHALF OF PEO EIS, PDM ADP. ARMY VANTAGE IS THE ARMY'S DATA-DRIVEN OPERATIONS AND DECISION-MAKING PLATFORM.",
+        "award_id": "W519TC25C0008",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W519TC25C0008_9700_-NONE-_-NONE-"
+      }
+    ]
+  },
+  "npi-lookup": {
+    "label": "Mayo Clinic",
+    "read_on": "2026-12-22",
+    "summary": "50 or more providers match this search.",
+    "rows": [
+      {
+        "npi": "1881018208",
+        "name": "Mayo Clinic",
+        "credential": null,
+        "kind": "Organization",
+        "specialty": "Clinic/Center, Multi-Specialty",
+        "address": "200 1st St SW",
+        "city": "Rochester",
+        "state": "MN",
+        "zip": "55905",
+        "phone": "507-284-2511",
+        "active": true,
+        "updated": "2021-04-12"
+      },
+      {
+        "npi": "1538568928",
+        "name": "Mayo Clinic",
+        "credential": null,
+        "kind": "Organization",
+        "specialty": "Clinic/Center, Multi-Specialty",
+        "address": "200 1st St SW",
+        "city": "Rochester",
+        "state": "MN",
+        "zip": "55905",
+        "phone": "507-284-2511",
+        "active": true,
+        "updated": "2025-08-15"
+      },
+      {
+        "npi": "1821326570",
+        "name": "Mayo Clinic",
+        "credential": null,
+        "kind": "Organization",
+        "specialty": "Ambulance, Air Transport",
+        "address": "1216 Second Street SW",
+        "city": "Rochester",
+        "state": "MN",
+        "zip": "55902",
+        "phone": "507-255-7955",
+        "active": true,
+        "updated": "2021-04-13"
+      },
+      {
+        "npi": "1164758868",
+        "name": "Mayo Clinic",
+        "credential": null,
+        "kind": "Organization",
+        "specialty": "Hospice Care, Community Based",
+        "address": "200 First Street SW",
+        "city": "Rochester",
+        "state": "MN",
+        "zip": "55905",
+        "phone": "507-284-4002",
+        "active": true,
+        "updated": "2025-08-15"
+      },
+      {
+        "npi": "1508762600",
+        "name": "Mayo Clinic",
+        "credential": null,
+        "kind": "Organization",
+        "specialty": "Pharmacist",
+        "address": "1216 2nd St SW",
+        "city": "Rochester",
+        "state": "MN",
+        "zip": "55902",
+        "phone": "507-255-6099",
+        "active": true,
+        "updated": "2026-10-15"
+      },
+      {
+        "npi": "1588895643",
+        "name": "Mayo Clinic",
+        "credential": null,
+        "kind": "Organization",
+        "specialty": "Case Management",
+        "address": "200 1st St SW",
+        "city": "Rochester",
+        "state": "MN",
+        "zip": "55905",
+        "phone": "507-284-2511",
+        "active": true,
+        "updated": "2021-04-12"
+      },
+      {
+        "npi": "1023405065",
+        "name": "Mayo Clinic",
+        "credential": null,
+        "kind": "Organization",
+        "specialty": "Clinic/Center, Medical Specialty",
+        "address": "4500 San Pablo Rd S",
+        "city": "Jacksonville",
+        "state": "FL",
+        "zip": "32224",
+        "phone": "904-953-7330",
+        "active": true,
+        "updated": "2015-04-16"
+      },
+      {
+        "npi": "1912403536",
+        "name": "Mayo Clinic",
+        "credential": null,
+        "kind": "Organization",
+        "specialty": "Clinic/Center, Multi-Specialty",
+        "address": "200 1st St SW",
+        "city": "Rochester",
+        "state": "MN",
+        "zip": "55905",
+        "phone": "507-284-2511",
+        "active": true,
+        "updated": "2022-07-22"
+      }
+    ]
+  },
+  "uk-sold-prices": {
+    "label": "M20 2WS",
+    "read_on": "2026-12-22",
+    "summary": "24 recorded home sales at M20 2WS, 1998 to 2025. Median £182,138. Latest £360,000 on 2025-11-27.",
+    "rows": [
+      {
+        "date": "2025-11-27",
+        "price_gbp": 360000,
+        "address": "Flat 1, 20, Lapwing Lane",
+        "town": "Manchester",
+        "type": "Flat",
+        "tenure": "Leasehold",
+        "new_build": false
+      },
+      {
+        "date": "2025-03-14",
+        "price_gbp": 340000,
+        "address": "Flat 3, 20, Lapwing Lane",
+        "town": "Manchester",
+        "type": "Flat",
+        "tenure": "Leasehold",
+        "new_build": false
+      },
+      {
+        "date": "2022-04-14",
+        "price_gbp": 300000,
+        "address": "Flat 3, 20, Lapwing Lane",
+        "town": "Manchester",
+        "type": "Flat",
+        "tenure": "Leasehold",
+        "new_build": false
+      },
+      {
+        "date": "2021-12-01",
+        "price_gbp": 301500,
+        "address": "Flat 4, 20, Lapwing Lane",
+        "town": "Manchester",
+        "type": "Flat",
+        "tenure": "Leasehold",
+        "new_build": false
+      },
+      {
+        "date": "2017-11-02",
+        "price_gbp": 281555,
+        "address": "Flat 1, 20, Lapwing Lane",
+        "town": "Manchester",
+        "type": "Flat",
+        "tenure": "Leasehold",
+        "new_build": false
+      },
+      {
+        "date": "2013-07-19",
+        "price_gbp": 168000,
+        "address": "Flat 4, 20, Lapwing Lane",
+        "town": "Manchester",
+        "type": "Flat",
+        "tenure": "Leasehold",
+        "new_build": false
+      },
+      {
+        "date": "2013-01-31",
+        "price_gbp": 196000,
+        "address": "Flat 1, 20, Lapwing Lane",
+        "town": "Manchester",
+        "type": "Flat",
+        "tenure": "Leasehold",
+        "new_build": false
+      },
+      {
+        "date": "2009-08-21",
+        "price_gbp": 184325,
+        "address": "Flat 1, 20, Lapwing Lane",
+        "town": "Manchester",
+        "type": "Flat",
+        "tenure": "Leasehold",
+        "new_build": false
+      }
+    ]
+  }
+}

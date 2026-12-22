@@ -30,7 +30,7 @@
       "expect": {"type": "object", "minProperties": 1, "description": "Fields that at least one row of the answer must have."}}},
     "page": {"type": "object", "additionalProperties": false, "required": ["path", "label", "seo_title", "description", "heading", "lede", "button", "examples", "steps", "faq", "next"],
       "properties": {
-        "path": {"type": "string", "pattern": "^/[a-z0-9-]+$"}, "label": {"type": "string"}, "seo_title": {"type": "string", "maxLength": 70},
+        "path": {"type": "string", "pattern": "^/lookup/[a-z0-9]+(-[a-z0-9]+)*$"}, "label": {"type": "string"}, "seo_title": {"type": "string", "maxLength": 70},
         "description": {"type": "string", "maxLength": 170}, "updated": {"type": "string"}, "searches": {"type": "string"}, "heading": {"type": "string"}, "lede": {"type": "string"},
         "button": {"type": "string"},
         "examples": {"type": "array", "items": {"type": "object", "required": ["label", "input"]}},

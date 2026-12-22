@@ -103,7 +103,7 @@
     }
   },
   "page": {
-    "path": "/uk-sold-prices",
+    "path": "/lookup/uk-sold-prices",
     "label": "UK sold house prices",
     "updated": "2026-12-22",
     "searches": "house sold prices 74,000 and land registry sold prices 14,800 UK searches a month (2026-12-22)",

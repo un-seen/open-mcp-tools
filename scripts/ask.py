@@ -2,8 +2,10 @@
 
     python scripts/ask.py uk-sold-prices '{"postcode": "M20 2WS"}'
     python scripts/ask.py --test        every tool's own test question
+    python scripts/ask.py --examples    write examples.json: the answer to each page's first example
 """
 import asyncio
+import datetime
 import json
 import pathlib
 import sys
@@ -40,6 +42,16 @@ def main() -> None:
                 print(f"FAIL {slug}: {e}")
             failed += not ok
         sys.exit(failed)
+    if sys.argv[1:] == ["--examples"]:
+        out = {}
+        for slug, t in tools.items():
+            first = t["page"]["examples"][0]
+            got = asyncio.run(ask(t, first["input"]))
+            out[slug] = {"label": first["label"], "read_on": datetime.date.today().isoformat(),
+                         "summary": got["summary"], "rows": got["rows"][:8]}
+        (ROOT / "examples.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+        print(f"wrote examples.json ({len(out)} tools)")
+        return
     print(json.dumps(asyncio.run(ask(tools[sys.argv[1]], json.loads(sys.argv[2]))), indent=2, ensure_ascii=False))
 
 

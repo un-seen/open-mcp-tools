@@ -130,7 +130,7 @@
     }
   },
   "page": {
-    "path": "/npi-lookup",
+    "path": "/lookup/npi",
     "label": "NPI lookup",
     "updated": "2026-12-22",
     "searches": "npi lookup 246,000 and npi number lookup 33,100 US searches a month (2026-12-22)",
@@ -140,12 +140,6 @@
     "lede": "Find a US doctor, dentist, clinic or hospital in the federal registry, or list every provider of one specialty in a city. Free with an account: 3 checks a day.",
     "button": "Look up providers",
     "examples": [
-      {
-        "label": "1003000126",
-        "input": {
-          "npi": "1003000126"
-        }
-      },
       {
         "label": "Mayo Clinic",
         "input": {
@@ -158,6 +152,12 @@
           "specialty": "Dentist",
           "city": "Austin",
           "state": "TX"
+        }
+      },
+      {
+        "label": "1003000126",
+        "input": {
+          "npi": "1003000126"
         }
       }
     ],

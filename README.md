@@ -4,9 +4,9 @@ Small MCP servers over open government data. Use them from any MCP client, or ca
 
 | Tool | Answers | Data | On the web |
 |---|---|---|---|
-| `uk-sold-prices` | What homes at a postcode sold for since 1995 | HM Land Registry | [Sold house prices](https://www.hedwigai.com/uk-sold-prices) |
-| `npi-lookup` | US healthcare providers by number, name, or specialty and city | NPI registry | [NPI lookup](https://www.hedwigai.com/npi-lookup) |
-| `federal-contracts` | Who won which US federal contracts | USAspending.gov | [Federal contract search](https://www.hedwigai.com/federal-contract-search) |
+| `uk-sold-prices` | What homes at a postcode sold for since 1995 | HM Land Registry | [Sold house prices](https://www.hedwigai.com/lookup/uk-sold-prices) |
+| `npi-lookup` | US healthcare providers by number, name, or specialty and city | NPI registry | [NPI lookup](https://www.hedwigai.com/lookup/npi) |
+| `federal-contracts` | Who won which US federal contracts | USAspending.gov | [Federal contract search](https://www.hedwigai.com/lookup/federal-contracts) |
 
 None of them needs an API key.
 
@@ -49,12 +49,13 @@ Each tool is one file in `tools/`, checked against `registry.schema.json`. The s
 4. Give a test question whose answer you know. It is asked again every few hours, and a tool that gets it wrong is taken offline until it is right.
 5. Tools must work without a secret. The container has none to give.
 
-Then build and check:
+`page` is the tool's page on hedwigai.com, which shows the answer to its first example from `examples.json`. Then build and check:
 
 ```bash
 pip install -e '.[dev]'
 python scripts/build.py
 python scripts/ask.py --test
+python scripts/ask.py --examples
 ```
 
 ## Credits

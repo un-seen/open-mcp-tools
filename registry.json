@@ -111,7 +111,7 @@
         }
       },
       "page": {
-        "path": "/federal-contract-search",
+        "path": "/lookup/federal-contracts",
         "label": "Federal contract search",
         "updated": "2026-12-22",
         "searches": "government contracts awarded 590 and federal contracts search 260 US searches a month (2026-12-22)",
@@ -310,7 +310,7 @@
         }
       },
       "page": {
-        "path": "/npi-lookup",
+        "path": "/lookup/npi",
         "label": "NPI lookup",
         "updated": "2026-12-22",
         "searches": "npi lookup 246,000 and npi number lookup 33,100 US searches a month (2026-12-22)",
@@ -320,12 +320,6 @@
         "lede": "Find a US doctor, dentist, clinic or hospital in the federal registry, or list every provider of one specialty in a city. Free with an account: 3 checks a day.",
         "button": "Look up providers",
         "examples": [
-          {
-            "label": "1003000126",
-            "input": {
-              "npi": "1003000126"
-            }
-          },
           {
             "label": "Mayo Clinic",
             "input": {
@@ -338,6 +332,12 @@
               "specialty": "Dentist",
               "city": "Austin",
               "state": "TX"
+            }
+          },
+          {
+            "label": "1003000126",
+            "input": {
+              "npi": "1003000126"
             }
           }
         ],
@@ -489,7 +489,7 @@
         }
       },
       "page": {
-        "path": "/uk-sold-prices",
+        "path": "/lookup/uk-sold-prices",
         "label": "UK sold house prices",
         "updated": "2026-12-22",
         "searches": "house sold prices 74,000 and land registry sold prices 14,800 UK searches a month (2026-12-22)",

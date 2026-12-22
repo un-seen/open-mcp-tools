@@ -108,7 +108,7 @@
     }
   },
   "page": {
-    "path": "/federal-contract-search",
+    "path": "/lookup/federal-contracts",
     "label": "Federal contract search",
     "updated": "2026-12-22",
     "searches": "government contracts awarded 590 and federal contracts search 260 US searches a month (2026-12-22)",
