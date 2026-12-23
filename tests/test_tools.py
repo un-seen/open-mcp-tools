@@ -1,4 +1,5 @@
 """What each tool does with an answer and with a bad question, without the network."""
+import asyncio
 from datetime import date
 
 import pytest
@@ -16,10 +17,21 @@ def test_a_postcode_is_read_however_it_is_typed_and_nothing_else_gets_in():
             uk.postcode_of(bad)
 
 
-def test_only_homes_are_asked_for():
-    q = uk.query_of("M20 2WS", None, None, 50)
-    assert "flat-maisonette" in q and "otherPropertyType" not in q
-    assert "flat-maisonette" not in uk.query_of("M20 2WS", "detached", None, 50)
+def test_a_sale_reads_as_a_person_writes_it_and_the_filters_hold(monkeypatch):
+    sale = {"date": "2025-11-27", "price": 360000, "type": "F", "new_build": False, "tenure": "L",
+            "paon": "20", "saon": "FLAT 1", "street": "LAPWING LANE", "town": "MANCHESTER"}
+    old = sale | {"date": "1999-01-04", "type": "T", "tenure": "U"}
+
+    async def ask(path, **params):
+        assert (path, params) == ("uk-sold-prices", {"postcode": "M20 2WS"})
+        return {"rows": [sale, old], "published": "2026-11-27"}
+    monkeypatch.setattr(uk.land_registry, "ask", ask)
+    got = lambda **k: asyncio.run(uk.sold_prices("m202ws", **k))
+    assert got()["rows"][0] == {"date": "2025-11-27", "price_gbp": 360000, "address": "Flat 1, 20, Lapwing Lane",
+                                "town": "Manchester", "type": "Flat", "tenure": "Leasehold", "new_build": False}
+    assert got()["source"].endswith("published 27 November 2026") and got()["rows"][1]["tenure"] is None
+    assert [got(type="terraced")["count"], got(since=2000)["count"], got(limit=1)["count"]] == [1, 1, 1]
+    assert got(type="detached")["rows"] == []
 
 
 def test_register_capitals_read_as_a_person_writes_them():
