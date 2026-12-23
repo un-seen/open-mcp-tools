@@ -1638,7 +1638,7 @@
       "summary": "The average house price in a UK council area, county, region or country each month, with the yearly change and the average by type.",
       "run": {
         "runtime": "python",
-        "package": "git+https://github.com/un-seen/open-mcp-tools@cabddc0ec277489b670bbac4b9f50909c8b8cef4",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@a031999520637d63835d47d53a58551d01ee0357",
         "command": [
           "uk-house-price-index"
         ]
@@ -1703,7 +1703,7 @@
       ],
       "hosts": [
         "api.postcodes.io",
-        "landregistry.data.gov.uk"
+        "toolkit.hedwigai.com"
       ],
       "licence": "MIT",
       "data": {
@@ -1724,7 +1724,7 @@
       "page": {
         "path": "/lookup/uk-house-price-index",
         "label": "UK House Price Index by area",
-        "updated": "2026-12-22",
+        "updated": "2026-12-23",
         "searches": "house price index 8,100, average house price uk 8,100 and uk housing price index 1,900 UK searches a month (2026-12-22)",
         "seo_title": "Average House Price by Area, UK House Price Index | hedwigai",
         "description": "Type a UK council area, region or postcode and see its average house price each month, the change over a year, and the average for a flat, terrace, semi or detached.",
@@ -1751,8 +1751,8 @@
             "body": "A council area, county, region or country. A postcode finds its council area."
           },
           {
-            "title": "The index is asked",
-            "body": "HM Land Registry publishes the UK House Price Index every month."
+            "title": "The index is read",
+            "body": "We copy the UK House Price Index from HM Land Registry each month, when a new one comes out."
           },
           {
             "title": "A row for each month",
@@ -1935,7 +1935,7 @@
       "summary": "Every recorded home sale at a postcode in England or Wales since 1995, with price, date, type and tenure.",
       "run": {
         "runtime": "python",
-        "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+        "package": "git+https://github.com/un-seen/open-mcp-tools@a031999520637d63835d47d53a58551d01ee0357",
         "command": [
           "uk-sold-prices"
         ]
@@ -2014,7 +2014,7 @@
         }
       ],
       "hosts": [
-        "landregistry.data.gov.uk"
+        "toolkit.hedwigai.com"
       ],
       "licence": "MIT",
       "data": {
@@ -2036,7 +2036,7 @@
       "page": {
         "path": "/lookup/uk-sold-prices",
         "label": "UK sold house prices",
-        "updated": "2026-12-22",
+        "updated": "2026-12-23",
         "searches": "house sold prices 74,000 and land registry sold prices 14,800 UK searches a month (2026-12-22)",
         "seo_title": "Sold House Prices by Postcode, from Land Registry | hedwigai",
         "description": "Type a postcode in England or Wales and see every recorded home sale since 1995: price, date, address, type and tenure, from HM Land Registry.",
@@ -2064,8 +2064,8 @@
             "body": "A full one, such as M20 2WS. Add a type of home or a year to narrow it."
           },
           {
-            "title": "HM Land Registry is asked",
-            "body": "Its Price Paid Data records the price of each sale lodged for registration."
+            "title": "HM Land Registry's record is read",
+            "body": "We copy its Price Paid Data each month, when a new file comes out."
           },
           {
             "title": "Every sale, newest first",

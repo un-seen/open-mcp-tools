@@ -4,7 +4,7 @@
   "summary": "Every recorded home sale at a postcode in England or Wales since 1995, with price, date, type and tenure.",
   "run": {
     "runtime": "python",
-    "package": "git+https://github.com/un-seen/open-mcp-tools@358ee2f8ff669fee76faf12477025531a970aec4",
+    "package": "git+https://github.com/un-seen/open-mcp-tools@a031999520637d63835d47d53a58551d01ee0357",
     "command": [
       "uk-sold-prices"
     ]
@@ -83,7 +83,7 @@
     }
   ],
   "hosts": [
-    "landregistry.data.gov.uk"
+    "toolkit.hedwigai.com"
   ],
   "licence": "MIT",
   "data": {
@@ -105,7 +105,7 @@
   "page": {
     "path": "/lookup/uk-sold-prices",
     "label": "UK sold house prices",
-    "updated": "2026-12-22",
+    "updated": "2026-12-23",
     "searches": "house sold prices 74,000 and land registry sold prices 14,800 UK searches a month (2026-12-22)",
     "seo_title": "Sold House Prices by Postcode, from Land Registry | hedwigai",
     "description": "Type a postcode in England or Wales and see every recorded home sale since 1995: price, date, address, type and tenure, from HM Land Registry.",
@@ -133,8 +133,8 @@
         "body": "A full one, such as M20 2WS. Add a type of home or a year to narrow it."
       },
       {
-        "title": "HM Land Registry is asked",
-        "body": "Its Price Paid Data records the price of each sale lodged for registration."
+        "title": "HM Land Registry's record is read",
+        "body": "We copy its Price Paid Data each month, when a new file comes out."
       },
       {
         "title": "Every sale, newest first",

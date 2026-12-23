@@ -70,7 +70,7 @@ python scripts/ask.py --examples
 
 ## Credits
 
-The Land Registry query follows [one-roof](https://github.com/vedzilla/one-roof) (MIT).
+`uk-sold-prices` and `uk-house-price-index` read a copy of the two files HM Land Registry publishes each month. hedwigai keeps the copy and answers one postcode or one area at a time.
 
 Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0. If you show the addresses, read [Land Registry's terms for address data](https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads) first.
 
